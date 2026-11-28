@@ -299,7 +299,7 @@ EP06 成片 Chris 的最大意见：场景还不是 3A，模型写出来了但�
 Chris 肯定的：编剧（悖论钩子 + 一个人一个诡计一个反转）、运镜、预演俯视走位图 `previz	opdown.png`（每集都出）。
 
 ### 字幕字体（Chris 2026-11-28，EP06 复盘）
-字幕不许再用 Lilita One 这类圆胖卡通字（Chris：“太难看了”）。照频道头像横幅的 subscribe：小写粗体无衬线，Inter Display / Inter Tight Bold–ExtraBold，字距收紧约 -0.03em，细描边 3–6 px 或柔和投影；价格、关键数字可用信号红 #D7261E。频道指南「美术规范 · 字体」早就写了这条，EP06 做字幕时没回头看：第 9 步开工先读那一节。字体文件 `Out\ep06-black-friday\componts\InterTight.ttf`（OFL），Remotion 工程 `compemotion`（`Main.tsx` 的 `FONTS` 表可直接加一项）。
+字幕不许再用 Lilita One 这类圆胖卡通字（Chris：“太难看了”）。照频道头像横幅的 subscribe：小写粗体无衬线，Inter Display / Inter Tight Bold–ExtraBold，字距收紧约 -0.03em，细描边 3–6 px 或柔和投影；价格、关键数字可用信号红 #D7261E。频道指南「美术规范 · 字体」早就写了这条，EP06 做字幕时没回头看：第 9 步开工先读那一节。字体文件 `Out\ep06-black-friday\comp\fonts\InterTight.ttf`（OFL），Remotion 工程 `comp\remotion`（`Main.tsx` 的 `FONTS` 表可直接加一项）。
 EP06 成片已发布（标题 Why Can't You Price-Match This Black Friday TV?），用的是 Lilita 字幕版，不再重出。
 
 ### 颜色（错题本第三类，已在 S29 验证）
