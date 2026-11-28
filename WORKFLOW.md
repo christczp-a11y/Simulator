@@ -15,7 +15,7 @@
 | 6 | 造 3D 世界 | 纯代码 Three.js（几何、程序贴图、招牌文字全由代码生成）；交接文件第十八节精细度清单 8 条 + 颜色标准 | 按 `previz\shots.json` 搭场景；每镜一张风格帧 + 4 张近景检查图 + 单帧耗时；逻辑检查（见下）| **停** |
 | 7 | 渲染 | `render_pure.mjs`（本机 Edge + 1660 Ti，约 0.09 秒/帧，不用 Colab）| 开渲前 `render_estimate.md`：每镜 `--bench` 测 × 帧数，全片 ≤ 1 小时 | **停**：估算给 Chris，点头才开渲 |
 | 8 | 音效 | Skill：sound-effects + ElevenLabs MCP（不许自写脚本打 API）| `sfx\`：只给画面里看得见的东西配声，每种 3 版测频谱挑；混音时**音效在旁白之下**：有旁白时音效比旁白低 10–12 dB（自动压低），没旁白时回到正常 | |
-| 9 | 字幕 | Remotion | 字幕时间用 `words.json`；Shorts 安全区；一句只淡入一次不许闪；真字体量宽不许出画 | |
+| 9 | 字幕 | Remotion | 字幕时间用 `words.json`；Shorts 安全区；一句只淡入一次不许闪；真字体量宽不许出画；**字体用品牌字：subscribe 那种小写粗体无衬线（Inter Display / Inter Tight Bold–ExtraBold，字距收紧，细描边），不用 Lilita One 等卡通字（Chris 11-28）** | |
 | 10 | 全部组装 | Remotion | 成片（-14 LUFS，峰值 ≤ -1.5 dBFS）+ 手机版 < 20 MB + 缩略图 + 发布文案 + README；交片前按错题本逐条自查 | **停**：交 Chris |
 
 ## 第 5 步自检（预演必须查完这些，有一条不过就改，改完重查）

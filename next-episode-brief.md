@@ -298,6 +298,10 @@ Chris 看完 EP05 S29 三方对比（Blender | Three.js + 下载模型 | Three.j
 EP06 成片 Chris 的最大意见：场景还不是 3A，模型写出来了但细节不足、填充不足（S10 大平墙、1024 贴图拉糊）。从 EP07 起照 `WORKFLOW.md`「第 6 步硬性规定：3A 画质」六条做：最新 three.js（11-28 是 0.187.0）+ WebGPURenderer + TSL 后期（SSGI、SSR、GTAO、TRAA）；空墙空地不超过画面 15%，加次级细节和贴花；近处每米约 512 像素但单帧 ≤ 2 秒、全片 ≤ 1 小时；可以下 1K–2K 的 CC0 扫描贴图（不用 4K/8K、位移、EXR，每场景约 300 MB 内）；人物少走动；Shorts 顶部按钮条到 y 360，小标签放 y 400–1100。道具库暂不做。
 Chris 肯定的：编剧（悖论钩子 + 一个人一个诡计一个反转）、运镜、预演俯视走位图 `previz	opdown.png`（每集都出）。
 
+### 字幕字体（Chris 2026-11-28，EP06 复盘）
+字幕不许再用 Lilita One 这类圆胖卡通字（Chris：“太难看了”）。照频道头像横幅的 subscribe：小写粗体无衬线，Inter Display / Inter Tight Bold–ExtraBold，字距收紧约 -0.03em，细描边 3–6 px 或柔和投影；价格、关键数字可用信号红 #D7261E。频道指南「美术规范 · 字体」早就写了这条，EP06 做字幕时没回头看：第 9 步开工先读那一节。字体文件 `Out\ep06-black-friday\componts\InterTight.ttf`（OFL），Remotion 工程 `compemotion`（`Main.tsx` 的 `FONTS` 表可直接加一项）。
+EP06 成片已发布（标题 Why Can't You Price-Match This Black Friday TV?），用的是 Lilita 字幕版，不再重出。
+
 ### 颜色（错题本第三类，已在 S29 验证）
 AgX + 中性调色，不加冷暖分离和重暗角；每个场景量亮度：中间调 110–140、<40 的像素 ≤10%，中性场景蓝减红不超过 ±6。S29 p4：中值 107–124，<40 只有 0.1–0.5%。
 
