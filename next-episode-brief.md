@@ -340,3 +340,16 @@ On Nov 26, 2026, Argentina's Congress voted 141–0 (99 abstained) to end centra
 3D scenes are illustrative. Sources: AP, Al Jazeera, Infobae, INDEC.
 #Shorts #Argentina #Inflation
 ```
+
+## 二十、EP07 收尾（2026-11-29，阿根廷禁止央行给政府印钱）
+
+成片 `Out\ep07-argentina-printing\EP07_final.mp4`（79 秒，-14.1 LUFS）、手机版、缩略图、`ep07-publish-copy.txt`（顶部是短版），网页墙 https://claude.ai/artifact/A17aWUPsvwkiiTDa43nkeA 。
+可复用：正式渲染页 `threejs\ep07\world\`（WebGPU + SSGI/SSR/TRAA/Bloom + 暗部蓝紫调色；lib.js 线脚/护墙板/倒角盒、props.js 道具库、walls.js 墙和开口），本机约 0.07 秒/帧；`renderlickcheck.py`（运动补偿闪烁检查）；`world\clipcheck.js`（全片穿模检查）；`sfx\mix_sfx.py`（按时间排音效 + 旁白时自动压低）；`compemotion`（Inter Tight 小写字幕）。
+
+留下的教训（频道制作指南第七集那一行 + “EP07 新增的硬规矩”同步写了）：
+1. 讲故事：he / you + 反常画面开场，头 3 秒奇观，新闻最后点题；揭晓前不露国名和货币名。
+2. 人物是弱项：道具和镜头讲故事，人物站着做小动作；镜头表按 Ricks 实测控制人物占画面（大 ≤ 20%、脸占满 ≤ 3%）。
+3. 不许共面：两块几何的面落在同一平面就 z-fighting 闪烁（EP07 线脚函数截面转反 90° 塞进墙里，全片墙角天花闪）；风格帧是单帧看不出，开渲前必须跑连续帧闪烁检查。
+4. 穿模全片自动查 + 人物每帧贴地；道具放进容器要真装得下、不插墙。
+5. 道具上的字整句在画面里、按版面自动缩字号；不加画面上的来源小标签；Shorts 说明只写短版（第十九节）。
+6. 频道改名 Newscopia，本机文件夹 C:\YoutubeNewscopia（Chris 关会话后自己改名；改完先在 fe\Simulator 跑 git worktree repair）。
