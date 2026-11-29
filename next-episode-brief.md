@@ -316,3 +316,27 @@ AgX + 中性调色，不加冷暖分离和重暗角；每个场景量亮度：�
 
 ### 没做完、EP06 要先补
 人物（要能摆姿势、做动作的分节人物）；橱窗倒影；远处车顶发白；贴水面镜头的近处水面偏糊；室内、太空、海洋剖面、地图这几类场景还没有生成器（EP05 只做了小镇）。
+
+## 十九、Shorts 发布文案只写短版（Chris 2026-11-29：说明不用那么长，没人看）
+
+查过的依据：YouTube 官方说明里，描述中的话题标签最多挑 3 个显示在标题旁边，超过 60 个全部忽略（support.google.com/youtube/answer/6390658）；各家 SEO 指南的共识是 Shorts 靠钩子和完播率，标题第一、描述只是次要信号，描述只有前约 125 个字符会在“更多”之前露出来；#FYP、#viral 这类泛标签没用。
+
+**每集只写这几样（ep??-publish-copy.txt 照这个格式）**
+1. 标题：≤ 60 字符，问句钩子，搜索词放前面（国家 / 事件名 / 人们会搜的词）。
+2. 描述，一共 3–4 行、约 300 字符以内：
+   - 第 1 行（≤ 125 字符）：一句钩子，带主关键词。
+   - 第 2 行：一句真实新闻：谁、什么时候、关键数字。
+   - 第 3 行：一句声明 + 来源名，例：`3D scenes are illustrative. Sources: AP, Al Jazeera, INDEC.`（只写媒体名，不贴长链接、不写长篇背景）
+   - 第 4 行：3 个话题标签：`#Shorts` + 2 个主题词（如 `#Argentina #Inflation`）。标题里不放标签。
+3. 标签栏（Tags）：5–8 个搜索词，权重很低，不花时间。
+4. 置顶评论：一个问观众的问题。
+5. 发布前要 Chris 确认的事：只列真正要他拍板的（标题选哪个、时间词 this week / last week、授权）。
+长背景、法条细节、名单一律不进描述；事实核对仍然做，留在 story.md 和网页墙的事实核对标签里。
+
+**EP07 短版示例**
+```
+Why would a country lock up its own money printer? Argentina just banned its central bank from printing money for the government.
+On Nov 26, 2026, Argentina's Congress voted 141–0 (99 abstained) to end central bank financing of the Treasury.
+3D scenes are illustrative. Sources: AP, Al Jazeera, Infobae, INDEC.
+#Shorts #Argentina #Inflation
+```
