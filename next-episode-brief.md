@@ -168,14 +168,14 @@ El Ayyat（埃及列车追尾）的数据：21 个镜头、2,880 帧（30 fps，
 
 - 先出"静帧版"（每镜一张图 + 真实时间线 + 临时旁白 + 字幕）给 Chris 看，点头后再渲动画。
 - **配真实原声**（对标频道的头号卖点）。上一集用 ULA 官方直播片段，画面动作和原声对齐（倒数点火、离塔、分离都卡在原声上）。
-- 旁白用 ElevenLabs "Daniel - Steady Broadcaster"，Chris 定了不换。
+- 旁白：EP02–04 用 Daniel - Steady Broadcaster；**EP05 起改用 Johnny Kid Serious**（voice_id 8JVbfL6oEdmuxKn5DK2C，eleven_v4）。EP07 开工照着旧规矩用了 Daniel，被 Chris 纠正（11-28）。
 - 字幕、HUD、"3D RECONSTRUCTION / ILLUSTRATIVE" 标注沿用 Remotion 工程（`recon\remotion`）。
 - 响度：整片 -14 LUFS，峰值不超过 -1.5 dBFS。
 - 事实核对：每个数字都要有来源，没公开的东西（比如残骸落点）画面上标 ILLUSTRATIVE，简介里写明。
 
 ## 五、交付物（每集都要有，Chris 纠正过）
 
-放在 `C:\YouTubeNeuropolis\Out\epNN-xxx\`：
+放在 `C:\YoutubeNewscopia\Out\epNN-xxx\`：
 
 1. 成片 mp4（1080x1920，30 fps，用 ffmpeg 完整解码检查过）
 2. 发布文案 txt：标题（照对标频道的问句写法）、简介（事实经过 + 调查未结束声明 + 来源 + 哪些画面是示意 + 8 个左右话题标签）、置顶评论、上传设置、发布前要 Chris 确认的事
@@ -236,7 +236,7 @@ Chris 指出过的错按类别记在 `Out\错题本.md`（空间关系和比例�
 
 ## 十四、每集必用的技能（2026-11-25 Chris 定）
 
-- **音效：ElevenLabs 官方音效技能**，装在 `C:\YouTubeNeuropolis\.claude\skills\sound-effects`（`npx skills add elevenlabs/skills --skill sound-effects`）。每集必须用：显式 `eleven_text_to_sound_v3`，提示词写动作+场所+氛围，底噪开 loop，每种出 3 版测频谱后挑；只给画面里看得见的东西配声，转场不加呼啸，不用 braam。EP04 的提示词和取舍见 `Out\ep04-黎曼猜想\work\sfx_lib\SOURCES.md`。
+- **音效：ElevenLabs 官方音效技能**，装在 `C:\YoutubeNewscopia\.claude\skills\sound-effects`（`npx skills add elevenlabs/skills --skill sound-effects`）。每集必须用：显式 `eleven_text_to_sound_v3`，提示词写动作+场所+氛围，底噪开 loop，每种出 3 版测频谱后挑；只给画面里看得见的东西配声，转场不加呼啸，不用 braam。EP04 的提示词和取舍见 `Out\ep04-黎曼猜想\work\sfx_lib\SOURCES.md`。
 - **音效走 MCP（Chris 2026-11-25）**：除了用上面的技能，还要通过 ElevenLabs MCP 调用，不要自写脚本直接打 API。截至 EP05 本机还没装 ElevenLabs MCP，开工先问 Chris 装不装。
 - **Blender**：前几集都没用过任何 Blender 技能，全是本机无界面 Python 脚本（`blender -b -P`，EP04 的公共函数在 `work\blender\ep04lib.py`）。本机连着官方 Blender MCP（附 Blender API 文档和手册），也一直没调用过。
 - EP04 收尾：渲染帧、风格帧、Remotion 的 node_modules、旧版成片已删（释放 8.7 GB）；保留成片、手机版、缩略图、文案、全部脚本、Poly Haven 素材库（`work\assets_ph`，下一集复用）和渲好的镜头视频（`work\remotion\public\v4`）。
@@ -251,7 +251,7 @@ Chris 指出过的错按类别记在 `Out\错题本.md`（空间关系和比例�
 ## 十六、卡通风格线（2026-11-26 Chris 定，全部必守，不许丢）
 
 Chris 学爆款频道 RicksClips 定了十步工作流（第零节），并要求用它的画风做新风格、尽量病毒传播。EP05 不再做，新选题等 Chris 给。
-所有卡通相关的东西在 `C:\YouTubeNeuropolis\toon\`，做卡通先加载技能 toon-style（`.claude\skills\toon-style`）。
+所有卡通相关的东西在 `C:\YoutubeNewscopia\toon\`，做卡通先加载技能 toon-style（`.claude\skills\toon-style`）。
 
 **已定（按时间）**
 1. 十步工作流 + 闸门：见第零节和 `WORKFLOW.md`；闸门也管 toon 的整段渲染（render_pc.mjs、Blender --frames ≥60 帧、RENDER*.bat）。
@@ -280,7 +280,7 @@ icksclips-kit\`，工作副本 `toon\`；规则 `toon\RULEBOOK.md`（和十步�
 Chris 看完 EP05 S29 三方对比（Blender | Three.js + 下载模型 | Three.js 纯代码）：“这比 blender 做的都要好”。决定：EP05 不再改，这条链路留给 EP06 的本地会话。**Chris 的硬要求：场景精细度。**
 开工前和 Chris 确认两件事：① 十步里第 6、7 步（Blender 造世界、渲染）是否整段换成这条链路；② 真实地理数据（海岸线、地形高程，如 Natural Earth 公有领域）算不算“外部素材”（EP05 问过，没回答）。
 
-- **代码**：`C:\YouTubeNeuropolis\threejs\ep05pure\`，README.md 有每个文件的说明和用法。不读任何模型文件（11-28 起贴图可以用轻量 CC0 扫描贴图，见本节“3A 画质硬性规定”）；几何、贴图、招牌文字全由代码生成；只读自己的数据（布局、相机、动画、旁白时间）。样板成片 `S29_purecode_p3.mp4`、对比 `S29_compare3_p3_*`，最新调色版帧 `frames_S29_p4`。
+- **代码**：`C:\YoutubeNewscopia\threejs\ep05pure\`，README.md 有每个文件的说明和用法。不读任何模型文件（11-28 起贴图可以用轻量 CC0 扫描贴图，见本节“3A 画质硬性规定”）；几何、贴图、招牌文字全由代码生成；只读自己的数据（布局、相机、动画、旁白时间）。样板成片 `S29_purecode_p3.mp4`、对比 `S29_compare3_p3_*`，最新调色版帧 `frames_S29_p4`。
 - **做法（学 Saltline，自己写，不抄它的代码，它没有授权文件）**：好看靠光和后期，不靠模型。天空一个着色器同时当背景和环境光（PMREM）；太阳 4096 阴影；半分辨率 AO 只压环境光；水面手动深度测试 + 折射泥水吸收 + 平面反射 + 泡沫；所有材质加水线湿痕层；空气雾；运动模糊（快门 0.2）；Bloom；AgX 中性调色。
 - **速度**：本机 1660 Ti 0.07–0.09 秒/帧（含读回编码），加载 13 秒，全片约 3 分钟，不用 Colab。
 
