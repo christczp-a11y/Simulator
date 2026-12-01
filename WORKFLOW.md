@@ -9,13 +9,13 @@
 |---|---|---|---|---|
 | 1 | 选题、写故事 | 网上核实；空间事实（谁在哪侧、往哪走）至少两个机位或两个来源互证 | `story.md`（故事 + 事实表，每个数字带来源，没公开的标 ILLUSTRATIVE）+ `story_beats.json`；按交接文件第二十一节写（揭晓在 80–88%、揭晓后 ≤ 3–4 秒、but/therefore、第一句 ≤ 10 词），`python tools\story_lint.py Out\epNN-名字` FAIL 清零（录完旁白再跑一次）| **停** |
 | 2 | ElevenLabs 做旁白 | ElevenLabs MCP（未连上就先问 Chris）；声音 Johnny Kid Serious（voice_id 8JVbfL6oEdmuxKn5DK2C，eleven_v4；EP05 起用它，EP02–04 的 Daniel 不再用，Chris 11-28 纠正） | `vo\` 旁白音频；稿子念一遍删重复词 | |
-| 3 | Whisper 逐词时间 | Whisper（word timestamps）| `vo\words.json`（每个词的起止时间）；按它排 `shots.csv` 镜头表：每 2–3 秒换画面，5–8 秒一个转折，前 3 秒是钩子；每镜标“人物大小”（身体 + 头占画面：无人 / 小 <5% / 中 5–15% / 大 15–35% / 脸占满）和“光”（窗户光柱、窗格光斑、自发光体），比例照 Ricks：脸占满 ≤ 3%、大 ≤ 20%（Chris 11-29，research
+| 3 | Whisper 逐词时间 | Whisper（word timestamps）| `vo\words.json`（每个词的起止时间）；按它排 `shots.csv` 镜头表：每 2–3 秒换画面，5–8 秒一个转折，前 3 秒是钩子；每镜标“人物大小”（身体 + 头占画面：无人 / 小 <5% / 中 5–15% / 大 15–35% / 脸占满）和“光”（窗户光柱、窗格光斑、自发光体），再写 `previz\shot_design.json`（每镜 idea / subject / 道具状态 / 原因 / 比喻，交接文件第二十四节），`tools\shotlint\statelint.py` FAIL 清零；比例照 Ricks：脸占满 ≤ 3%、大 ≤ 20%（Chris 11-29，research
 icks_pink\study.md） | **停**：旁白 + 镜头表给 Chris |
 | 4 | 角色、造型 | 纯代码分节人物（Three.js，可摆姿势、带真服装的形体：衣服、鞋、帽子分件建，不许光身体刷颜色）| `chars\` 每个角色正、侧、背三视图 | **停** |
 | 5 | 导演台预演 | 导演台 `tools\director\`（http://127.0.0.1:8770/director/，直接读纯代码场景），简单体块按真实尺寸 | 每个镜头的物体路线和相机怎么走，时间轴对齐 `words.json`；`previz\shots.json`（相机和物体轨迹，第 6 步纯代码场景直接读）；跑「自动体检」清零；`previz\selfcheck.md` 自检记录 | **停**：自检改到没毛病再给 Chris |
 | 6 | 造 3D 世界 | 纯代码 Three.js（几何、程序贴图、招牌文字全由代码生成）；交接文件第十八节精细度清单 8 条 + 第二十二节光影和反射清单（逐条勾，关/开对比图 + 计时）+ 颜色标准 | 按 `previz\shots.json` 搭场景；每镜一张风格帧 + 4 张近景检查图 + 单帧耗时；逻辑检查（见下）| **停** |
 | 7 | 渲染 | `render_pure.mjs`（本机 Edge + 1660 Ti，约 0.09 秒/帧，不用 Colab）| 开渲前 `render_estimate.md`：每镜 `--bench` 测 × 帧数，全片 ≤ 1 小时 | **停**：估算给 Chris，点头才开渲 |
-| 8 | 音效 | Skill：sound-effects + ElevenLabs MCP（不许自写脚本打 API）| `sfx\`：只给画面里看得见的东西配声，每种 3 版测频谱挑；混音时**音效在旁白之下**：有旁白时音效比旁白低 10–12 dB（自动压低），没旁白时回到正常 | |
+| 8 | 音效 + 背景音乐 | Skill：sound-effects + ElevenLabs MCP（不许自写脚本打 API）；音乐用 MCP 的音乐节点（eleven_music_v2_5，纯器乐），先读官方音乐最佳实践和编曲计划说明 | `sfx\`：画面音效 [物] + 音乐点缀 [乐]（钟琴、拨弦短音，只放揭晓、笑点、Wait、转折）合计 ≥ 7 个/10 秒（Ricks 7.7，Chris 12-01）；每种 3 版测频谱挑；**背景音乐每集都加**（Chris 12-01），比旁白低约 20 dB，揭晓处换情绪；混音时**音效在旁白之下**：有旁白时音效比旁白低 10–12 dB（自动压低），没旁白时回到正常；仍然不用 braam、转场呼啸、故障音 | |
 | 9 | 字幕 | Remotion | 字幕时间用 `words.json`；Shorts 安全区；一句只淡入一次不许闪；真字体量宽不许出画；**字体用品牌字：subscribe 那种小写粗体无衬线（Inter Display / Inter Tight Bold–ExtraBold，字距收紧，细描边），不用 Lilita One 等卡通字（Chris 11-28）** | |
 | 10 | 全部组装 | Remotion | 成片（-14 LUFS，峰值 ≤ -1.5 dBFS）+ 手机版 < 20 MB + 缩略图 + 发布文案（短版：描述 3–4 行、3 个标签，格式见交接文件第十九节，Chris 11-29）+ README；交片前按错题本逐条自查 | **停**：交 Chris |
 
@@ -25,6 +25,7 @@ icks_pink\study.md） | **停**：旁白 + 镜头表给 Chris |
 3. 镜头：主体在画面里、没被挡、不出画；字幕区（y 1180–1400）和 Shorts 界面遮挡区没压到关键内容。
 4. 时间：每个镜头起止对上 `words.json` 里那句话；单个画面不超过 3.5 秒；前 3 秒有动作和危险感。
 5. 逻辑：因果先后对、物理方向对（车往哪飞、影子朝哪）。
+5b. 镜头设计（12-01，交接文件第二十四节）：跑 `node tools\shotlint\shotlint.mjs <导演台目录> <输出> --design previz\shot_design.json`，纵深、平拍、站一排、人物只露一块、主体被挡/出画/太小、字幕带压脸、露白、别的景串进来，逐条清零或写豁免理由；看 `shotlint_sheet.jpg` 总览。
 自检记录写进 `previz\selfcheck.md`：每条“过 / 改了什么”。
 
 6. 连续镜头（Chris 11-27）：预演里标 continuous 的切点，相机只写一份，后一镜首键自动等于前一镜末键；之后任何相机修改只改预演这一份，不许在场景代码里单改一边。
