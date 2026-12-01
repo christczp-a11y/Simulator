@@ -21,7 +21,7 @@
 1. 人物用 Roblox R15 积木人（`threejs\r15\`，README 有全部文件；默认比例、衣服画法见项目记忆“R15 积木角色分支”）；衣服按 Roblox 经典衣服画法（`outfit.js`：配色分级、结构线两头变细、缝线虚线、褶皱一深一浅），头发要雕不要几何体拼（`hair.js`）；不许光身体刷颜色。`chars\` 每个角色正、侧、背三视图。**第 4 步“停”**。
 1b. **脸：用 Roblox 官方经典脸贴图，不自己画（Chris 12-01：“你别自己画了！roblox 都有现成的”）；要搞笑、夸张、抽象，不要克制（Chris 12-01：“现在的就是太克制了 不够搞笑抽象”）**。版本墙 https://claude.ai/artifact/C4szzKv6xDG6w8bcsLqUZJ 。EP08 是手绘脸、硬切、不眨眼，被这条取代。**主角统一用官方脸，不再用手绘脸（Chris 12-01）**：`cast.js` 里 Newscopia 角色（you、gus、ted、sam、gov、baker、deputyF、deputyM、bgM、bgF）都已写 `rbx`；只有隔壁频道 KELISI 士兵（nra37、ija37）仍是手绘脸。
    - 新角色在 `cast.js` 的 face 里写 `rbx: '脸名'`。贴图 `threejs\r15\data\faces\hd\`：Roblox 维基 43 个脸分类全部官方脸 636 张，下载成功 623 张（其余是新版动态头、联名，没有贴图），原图 128 px 放大到 1024 px。来源：`tools\wiki_all_faces.py` 爬维基全部脸页面的资源号 → `tools\fetch_faces.py` 从 Roblox 资源库下载 → `tools\prep_faces.py` 放大、找眼睛那一条。全部图鉴（编号 + 名字）在版本墙第 3 版。
-   - 表情库 `faceanim.js` 的 `FACE_LIB`：32 种情绪、194 张脸，每种第一张是最夸张、最好笑的默认，后面是备选（同一集同一情绪换着用备选）。动漫大眼、写实眼（Man/Woman Face）、带妆、彩虹眼那一族只在图鉴里，不进库（和豆头画风对不上）。下表没列的 4 种：crazy 疯了（roblox_madness_face）、love 心动（love）、starstruck 两眼放光（starry_eyed）、cool 耍酷（chill_mccool），对应旁白词 crazy/panic、love/crush、amazed/wow、cool。
+   - 表情库 `faceanim.js` 的 `FACE_LIB`：36 种情绪、216 张脸（12-01 Chris 在选脸页 https://claude.ai/artifact/V3KDfEdXCxP4MGVbe2vZxJ 挑了 50 张，Claude 逐张分到对的情绪、放在最前当默认；新加 卖萌 cute、装无辜 innocent、调皮 silly、憧憬 dreamy。**以选脸页数据为准**，改完用 `tools\sync_picks.py` 同步进 `FACE_LIB`；下表的默认脸可能已被选脸页换掉），每种第一张是最夸张、最好笑的默认，后面是备选（同一集同一情绪换着用备选）。动漫大眼、写实眼（Man/Woman Face）、带妆、彩虹眼那一族只在图鉴里，不进库（和豆头画风对不上）。下表没列的 4 种：crazy 疯了（roblox_madness_face）、love 心动（love）、starstruck 两眼放光（starry_eyed）、cool 耍酷（chill_mccool），对应旁白词 crazy/panic、love/crush、amazed/wow、cool。
    - **旁白情绪 → 表情 → 默认脸**（`MOOD_TO_FACE` 把 story_beats 的 emotion 和镜头表的情绪词映到表情名）：
 
      | 旁白情绪词 | 表情 | 默认脸（备选） |
