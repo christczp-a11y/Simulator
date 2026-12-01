@@ -40,7 +40,7 @@
 16c. 三段式钩子（`toon\docs\03_HOOK_WRITING.md`）：① 第一句马上交代是什么事（声音、画面、字幕三处同时）；② 让观众往一个方向好奇（证据或数字、痛点、意外）；③ 再往反方向一拽（例：“A city paid a man to make it rain… then refused to pay him when it did.”）。单读前两句测：背景清楚吗？想听下去吗？
 17. 第一句四种钩子：反常动作 + 荒唐细节（最多用）/ 悖论 / 对“你”说或挑战 / 规矩或传说；8–20 个词，约 3 秒（我们按第 5 条 ≤ 10 词）。
 18. 骨架：钩子 → “You see,” 一句背景 → 旁人用一句**引号里的挖苦**笑主角（是笑点）→ 带时间标记升级（“Weeks later… Then one night…”）→ “Wait, …?” 替观众问出困惑 → 反转（常带一点黑色或讽刺）→ “You see,” 真正的解释 + **一个日常比喻** → 最后一句是一个短小的画面，回扣开头，不喊关注。
-19. 台词：现在时讲故事（he grabs）；用 you 把观众放进去；数字要具体（39 feet、15 minutes）；约每 10 秒一个夸张比较式笑点；语速 Ricks 3.67 词/秒（我们门槛 ≥ 3.2，争取 3.5 以上），几乎不停顿，节奏靠短句。
+19. 台词：现在时讲故事（he grabs）；用 you 把观众放进去；数字要具体（39 feet、15 minutes）；约每 10 秒一个夸张比较式笑点；语速 Ricks 3.67 词/秒（我们门槛 ≥ 3.2，争取 3.5 以上），几乎不停顿，节奏靠短句。**按 3.6 词/秒写稿**（Chris 12-01：EP09 旁白语速偏慢）：稿子里少用 “...” 和破折号，每个都会被录成一次停顿；需要停顿的笑点最多留 1–2 处，其余换成句号断开的短句。
 20. 写稿时就把**画面里的字**想好：3–6 个写着事实或笑点的招牌、标签（“CAREER DEVELOPMENT ROOM”“STORM OIL”），抽象的东西变成贴了标签的道具；写进 story_beats.json 交给第 2 段。
 21. 结尾 3 秒是全片最大的奇观，接旁人的反应脸或一块讽刺的牌子；最后一个词后 0.05–0.5 秒结束。
 22. 旁白要有起伏（短句、问句），第 3 段混音时压缩到响度范围 5–6 dB。
@@ -53,6 +53,7 @@
 2. 声音 Johnny Kid Serious，voice_id `8JVbfL6oEdmuxKn5DK2C`，`eleven_v4`（EP02–04 的 Daniel 不再用，EP07 用错被纠正）。
 3. 一条只录一次，录前先报花费。**不许一次出多条**：ElevenLabs 工具默认一次出 2 条，必须设 `generations_count: 1`；要多出必须先问 Chris（EP09 用默认出了 2 条、花了双倍，Chris 12-01：“以后都不允许这么做”）。缩写（AI、NIST）在提示词里写音标（“An /ˌeɪˈaɪ/”），录完用 Whisper 查缩写有没有被拆开、中间有没有 > 50 ms 静音（EP08 “An A, I”）。
 4. `toon\tools\tighten_voice.py` 只剪静音，不许剪到字。改了台词就重录、重做逐词时间。
+5. **旁白慢就调速，不重录**（Chris 12-01：“旁白如果太慢为什么要重录？调速不可以了吗”）：收紧静音后量语速，按 B19 的目标（门槛 ≥ 3.2，争取 3.5；Ricks 3.67 词/秒）算倍数，用 `ffmpeg -af "rubberband=tempo=倍数:pitchq=quality:transients=crisp:formant=preserved"` 整体加速（保留音高和音色，比 atempo 干净），再跑 Whisper 和 story_lint。片长多出几秒无所谓，语速要到。EP09：68.8 秒、2.81 词/秒 → 1.25 倍 → 55.1 秒、3.48 词/秒。
 
 ## D. 逐词时间（第 3 步前半）
 1. Whisper（faster-whisper，CPU，small.en）：`python toon\tools\timing.py vo\voice.wav vo\script.txt --out vo` → `vo\words.json`。失败就报错，不许估算。
