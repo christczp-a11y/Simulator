@@ -19,17 +19,50 @@
 
 ## B. 角色（第 4 步）
 1. 人物用 Roblox R15 积木人（`threejs\r15\`，README 有全部文件；默认比例、衣服画法见项目记忆“R15 积木角色分支”）；衣服按 Roblox 经典衣服画法（`outfit.js`：配色分级、结构线两头变细、缝线虚线、褶皱一深一浅），头发要雕不要几何体拼（`hair.js`）；不许光身体刷颜色。`chars\` 每个角色正、侧、背三视图。**第 4 步“停”**。
-1b. **脸**：用 Roblox 官方现成脸贴图（`threejs\r15\data\faces\`，「角色升级」线程 12-01 下载 72 张、挑出同画风 23 种情绪，接进 `face.js` / `faceanim.js`：换脸贴图 + 交叉淡化 + 换脸时眨眼 + 自动眨眼、眼珠小动），**不自己画脸**。表情要**搞笑、夸张、抽象**，不要克制（Chris 12-01）。表情跟着旁白的意思变（Ricks 约每 0.3–0.8 秒一次：眯眼 → 咧嘴 → 得意）；引号里的台词 = 说话人嘴动 + 手势，听的人给反应脸；每个景至少一个会反应的人物。EP08 是硬切、不眨眼，被这条取代。用哪张脸对哪种旁白情绪，以那个线程写进本条的对照表为准（还没写进来就去 `threejs\r15\README.md` 和网页墙找）。
+1b. **脸：用 Roblox 官方经典脸贴图，不自己画（Chris 12-01：“你别自己画了！roblox 都有现成的”）；要搞笑、夸张、抽象，不要克制（Chris 12-01：“现在的就是太克制了 不够搞笑抽象”）**。版本墙 https://claude.ai/artifact/C4szzKv6xDG6w8bcsLqUZJ 。EP08 是手绘脸、硬切、不眨眼，被这条取代（EP08 和 KELISI 士兵的 cast 不写 `rbx`，仍是手绘脸，不受影响）。
+   - 新角色在 `cast.js` 的 face 里写 `rbx: '脸名'`。贴图 `threejs\r15\data\faces\hd\`（132 张，原图 128 px 放大到 1024 px），来源：`tools\wiki_faces.py` 从 Roblox 维基查资源号 → `tools\fetch_faces.py` 从 Roblox 资源库下载 → `tools\prep_faces.py` 放大、找眼睛那一条。加新脸就把维基上的名字加进 `wiki_faces.py` 再跑这三步。
+   - 表情库 `faceanim.js` 的 `FACE_LIB`：28 种情绪，每种第一张是最夸张、最好笑的默认，后面是备选（同一集同一情绪换着用备选）。不用写实眼 Man/Woman Face、彩虹眼几张（画风对不上）。
+   - **旁白情绪 → 表情 → 默认脸**（`MOOD_TO_FACE` 把 story_beats 的 emotion 和镜头表的情绪词映到表情名）：
+
+     | 旁白情绪词 | 表情 | 默认脸（备选） |
+     |---|---|---|
+     | calm | neutral 平静 | stare（alright） |
+     | explain | attentive 认真听 | o_o（stay_positive） |
+     | — | smile 微笑 | freckles（check_it、alright） |
+     | joy | grin 开心 | awesome_face（crazy_happy、joyful_smile） |
+     | humor、joke | laugh 大笑 | so_funny（super_super_happy_face、laughing_fun、hilarious） |
+     | win、pride | smug 得意 | heeeeeey（smug、check_it） |
+     | scheme | scheming 坏笑 | evil_skeptic（prankster、troublemaker、sinister） |
+     | relief | relieved 松口气 | ^ ^ 脸 face_15366173（alright） |
+     | surprise | surprised 惊讶（好事） | zomg（nowai、unbelievable） |
+     | shock | shocked 震惊（坏事） | whaaaaaa（absolutely_shocked、disbelief_face、shocked） |
+     | fear、danger | scared 害怕 | super_crazy_face（aghast、frightful） |
+     | tension、worry | worried 担心 | sweat_it_out（hold_it_in、nervous） |
+     | sad、loss | sad 难过 | crybaby（big_sad_eyes、woebegone、sad_face） |
+     | anger、outrage | angry 生气 | beast_mode（grr、i_am_not_amused） |
+     | frustration | annoyed 不耐烦 | err（face_30395097、disapproving_unibrow） |
+     | doubt | skeptical 怀疑 | blerg（skeptic、stink_eye） |
+     | confusion | confused 困惑、发懵 | derp_face（goofball、huh、o_o） |
+     | mystery、curiosity | thinking 琢磨 | hmmm（i_didn_t_eat_that_cookie、thinking） |
+     | resolve | determined 下决心 | it_s_go_time（troublemaker） |
+     | boredom | bored 无聊 | dizzy_face（bored_face、tired_face） |
+     | tired | sleepy 犯困 | yaaawwn（tired_face、yawn） |
+     | knockout、chaos | dazed 晕了 | seeing_stars（x_x） |
+     | awkward | awkward 尴尬 | toothy_grin（chippy_mctooth、awkward_grin、embarrassed） |
+     | pain | wince 吃痛 | redonkulous（not_again、squiggle_mouth） |
+     | disgust | disgust 嫌弃 | yuck（sniffles） |
+     | greed、money | greedy 馋 | yum（drool、drooling_noob） |
+     | mistake、fail | facepalm 捂脸 | facepalm |
+     | secret | quiet 保密 | zip_it（silence） |
+
+   - 节奏：表情跟着旁白的意思变（Ricks 约每 0.3–0.8 秒一次：眯眼 → 咧嘴 → 得意）；引号里的台词 = 说话人嘴动 + 手势，听的人给反应脸；每个景至少一个会反应的人物。
+   - 切换：镜头里不许 `char.set` 到点硬切。每个角色 `faceTimeline([[秒, 表情名]...], { seed })`，每帧 `char.faceOverride(tl(t))`。普通表情在眨眼合上那一帧整张换，再轻弹 0.16 秒，不做半透明叠化（叠化发灰有重影，12-01 试过）。惊讶、震惊、害怕当场换，0.8 秒内眼睛不眨不动。平时 2.4–4.8 秒自动眨眼，眼珠每 0.9–2.4 秒小动。按全片时间 t 算、种子固定，跳帧渲染安全。
+   - 对旁白：`cuesFromWords(words, [{ who, word, face }])`，表情在关键词开始前 0.1 秒换上，词一出来脸已经到位。
+   - 贴图位置 `rbxScale` 0.82、`rbxY` 0.04（正面、3/4 看过）；胡子叠在官方脸上自动上移缩小（`rbxMoY` 可调）；腮红要写 `rbxBlush` 才画。调节台“表情 → 官方脸”下拉可逐张试。
+   - 检查：`node tools\rbxfaces.mjs <目录> <角色> lib`（每种情绪一张特写，加参数 `34` 看 3/4）、`node tools\facevid.mjs <目录> <角色>`（切换前后对比视频）；交 Chris 前看手机中景实际大小（头约 110 像素宽）还认得出。
 1c. R15 体检：`threejs\r15\tools\clipcheck.mjs` 全部比例穿入 ≤ 1 mm；手、鞋只伸进袖口和裤脚 2 cm；肘、膝用弯曲区。积木造型属于 Roblox，可能被认领（已告诉过 Chris）。
 2. （只在用 EP07 那套 `charsys` 写实人物时适用）手做连指手掌（不分手指），手要包住拿着的东西，穿入 ≤ 2 mm；外层衣服下摆盖过腿根、走路不穿出；胯部不鼓、网格干净（无乱面、尖角、洞）。做法和检查脚本（`fullcheck.sh`、`feetzoom.sh`、`holecheck.mjs`、`__st()`、`__hip()`）见 WORKFLOW 第 5 步自检第 7 条。
-3. 改脸后跑 `threejs\r15\tools\lidsweep.mjs`（眼线以上露出像素 0），表情表放大看眼睛和嘴角（EP08 眼皮穿眼）。（只管手绘脸；官方脸见 B4）
-4. **表情用 Roblox 官方经典脸，不自己画（12-01 Chris：“你别自己画了！roblox 都有现成的”）**。EP09 起的新角色在 `cast.js` 的 face 里写 `rbx: '脸名'`；EP08 和 KELISI 士兵不写，仍是手绘脸。版本墙 https://claude.ai/artifact/C4szzKv6xDG6w8bcsLqUZJ 。
-   - 贴图：`tools\fetch_faces.py` 从 Roblox 资源库下载（资源号 `src\faces\catalog.json`，来自 Roblox 维基），`tools\prep_faces.py` 放大到 1024 px、找出眼睛那一条 → `data\faces\hd\`、`data\faces\index.json`。要加新脸：维基查名字加进 `tools\wiki_faces.py` 再跑这三步。
-   - 只用“黑墨水椭圆眼”一个画风家族：不混 Man Face 那种写实眼、彩虹、蓝眼、吐舌头、口水、晕眼。表情库 `faceanim.js` 的 `FACE_LIB`（23 种情绪，每种 1–3 张备选，同一集同一情绪换着用备选）；旁白情绪词对表情 `MOOD_TO_FACE`。
-   - 镜头里不许用 `char.set` 到点硬切（EP08 就是硬切、不眨眼）：每个角色 `faceTimeline([[秒, 表情名]...], { seed })`，每帧 `char.faceOverride(tl(t))`。它做：普通表情在眨眼合上那一帧换（不做半透明叠化，叠化发灰有重影）+ 轻弹 0.16 秒；惊讶、震惊、害怕当场换、0.8 秒内眼睛不眨不动；自动眨眼 2.4–4.8 秒；眼珠每 0.9–2.4 秒小动。按全片时间 t 算、种子固定，跳帧渲染安全。
-   - 对旁白：`cuesFromWords(words, [{ who, word, face }])`，表情在关键词开始前 0.1 秒换上。主角在画面里每 2–4 秒换一次表情（每镜至少一次反应），同一张脸别连续用超过一镜；大笑、震惊这类极端表情一集只给揭晓和高潮。
-   - 胡子叠在官方脸上会自动上移缩小（`rbxMoY` 可调）；腮红要写 `rbxBlush` 才画；贴图位置 `rbxScale` 0.82、`rbxY` 0.04（正面、3/4 都看过）。
-   - 检查：`node tools\rbxfaces.mjs <目录> <角色> lib`（每种情绪一张特写，可加 `34` 看 3/4）、`node tools\facevid.mjs <目录> <角色>`（切换前后对比视频）。交 Chris 前表情表要看手机中景实际大小（头约 110 像素宽）还认得出。
+3. 改脸后跑 `threejs\r15\tools\lidsweep.mjs`（眼线以上露出像素 0），表情表放大看眼睛和嘴角（EP08 眼皮穿眼）。（只管手绘脸；官方脸见 B1b）
 
 ## C. 预演（第 5 步，导演台 http://127.0.0.1:8770/director/）
 1. 简单体块按真实尺寸，每镜物体路线和相机对齐 words.json，导出 `previz\shots.json`；每集出俯视走位图 `previz\topdown.png`（Chris 点名表扬）。

@@ -11,3 +11,4 @@
 - `handoff_template.md`：第 1 段开工时复制成 `Out\epNN-名字\handoff.md`，每段结束写自己那一节。
 - 完整档案（不再整份读、不再同步新规矩）：`Out\next-episode-brief.md`、`WORKFLOW.md`、频道制作指南、`Out\错题本.md`（错题本继续追加新错）。
 - 规矩的正本是这几份开工包；“结束会话”时把新规矩写回对应阶段的包。改完复制到 Simulator 仓库 main 的 `stages\`。
+- `COVERAGE.md`：每份研究、拆解、Chris 的决定落在哪个包的哪一条（读的程度逐行注明）。改开工包时同步改这张表。
