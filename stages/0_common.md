@@ -52,4 +52,4 @@
 2. Chris 这次指出的错，追加进 `Out\错题本.md` 对应类别（错题本继续当完整错误档案），同时在开工包相关条目里加一句“以后怎么做”。
 3. 更新本集 `handoff.md` 本段那一节。
 4. 第 3 段收尾整集时，另在频道制作指南（https://claude.ai/artifact/8q1ada16EKEkmmgW33xHBo）第一节迭代表补一行这一集。
-5. 交接文件、`WORKFLOW.md`、指南的其他章节不再同步（12-01 起冻结为档案）。开工包改了以后，复制到 Simulator 仓库 main 的 `stages\`（云端会话读那份）。
+5. 交接文件、`WORKFLOW.md`、指南的其他章节不再同步（12-01 起冻结为档案）。开工包改了以后，复制到 Simulator 仓库 main 的 `stages\`（云端会话读那份）。`fe\Simulator` 平时停在别的分支、有未提交改动，别在那里切分支：在草稿目录 `git clone --branch main` 一份，复制、提交、推送。写 Windows 路径别让反斜杠被当成转义（`\r`、`\t`、`\a`、`\f` 曾把 research、tools、analysis、flickcheck 吃掉），写完查一遍控制字符。
