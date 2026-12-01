@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EP07 world render</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}#msg{position:fixed;left:8px;top:8px;color:#9f9;font:12px monospace;white-space:pre;z-index:2}</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js",
+  "three/webgpu": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js",
+  "three/tsl": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.tsl.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="msg"></div>
+<script type="module">
+// EP07 第 6、7 步：纯代码 Three.js 正式渲染页（three 0.187，WebGPURenderer + TSL 后期）。
+// 相机、人物、道具的动画全部来自预演 code_scene.js（同一份，不另写）；sets.js 把预演体块换成精细场景。
+// 后期：场景 MRT → SSGI（光反弹 + AO）→ SSR（地板、金属、玻璃的屏幕空间反射）→ Bloom → TRAA（每帧多次抖动累积，等效超采样）→ AgX。
+// window.renderFrame(f) 逐帧确定性渲染。URL：shot、f、cam=x,y,z,tx,ty,tz,fov（自由机位）、raw=1（不加后期）、sub=子帧数
+import * as THREE from 'three';
+import { pass, mrt, output, normalView, diffuseColor, velocity, metalness, roughness, vec2, vec3, vec4, add, sample, packNormalToRGB, unpackRGBToNormal, uniform, luminance, smoothstep, mix, float } from 'three/tsl';
+import { ssgi } from 'three/addons/tsl/display/SSGINode.js';
+import { ssr } from 'three/addons/tsl/display/SSRNode.js';
+import { traa } from 'three/addons/tsl/display/TRAANode.js';
+import { bloom } from 'three/addons/tsl/display/BloomNode.js';
+import { godrays } from 'three/addons/tsl/display/GodraysNode.js';
+import { bilateralBlur } from 'three/addons/tsl/display/BilateralBlurNode.js';
+import { sharpen } from 'three/addons/tsl/display/SharpenNode.js';
+import { clearcoat, clearcoatRoughness, normalWorld, renderOutput, interleavedGradientNoise, screenCoordinate, clamp, max, dot, pow, positionViewDirection, screenUV, builtinAOContext, builtinShadowContext, vibrance } from 'three/tsl';
+import { ao } from 'three/addons/tsl/display/GTAONode.js';
+import { sss } from 'three/addons/tsl/display/SSSNode.js';
+import { load } from '/Out/ep07-argentina-printing/director/code_scene.js';
+import { dressSets } from './sets.js';
+import { upgradeMaterials, shopWindowReflector, SETLOOK, boostEmissive, pcssFilter, LOOK3 as L3CFG, applyPalette, castSwitch, glassNoCast } from './look.js';
+
+const Q = new URLSearchParams(location.search);
+const W = +(Q.get('w') || 1080), H = +(Q.get('h') || 1920), SUB = +(Q.get('sub') || (['1', '2'].includes(Q.get('look')) ? 12 : 6)), RAW = Q.get('raw') === '1';
+// 11-30 光影升级（交接文件第二十二节），默认开；look=1 回到 EP07 原样（出前后对比用）。各项可单独关：noL1…noL6=1（排除法和单项计时）
+const LOOK = Q.get('look') !== '1', OFF = k => Q.get('no' + k) === '1';
+// 12-01 look 3（默认开，--look 2 回到 look 2）：L7 真超采样、L8 中性调色、L9 发光体、L10 AO 只压环境光、L11 接触阴影、L12 PCSS、L13 SSR 菲涅耳权重、L14 每间屋先设计光
+const LOOK3 = LOOK && Q.get('look') !== '2', ON3 = k => LOOK3 && !OFF(k);
+const CON = uniform(+(Q.get('con') ?? 1.15)), VIB = uniform(+(Q.get('vib') ?? 0.4)), SATM = uniform(+(Q.get('satm') ?? 1.2)), PIV = uniform(+(Q.get('piv') ?? 0.36));   // look 3.1 调色（12-01）；URL 可调；con=1 vib=0.3 satm=1 = look 3 原样
+const msg = s => { document.getElementById('msg').textContent = s; };
+window.onerror = (e) => msg('ERR ' + e);
+
+const renderer = new THREE.WebGPURenderer({ antialias: false, powerPreference: 'high-performance', requiredLimits: { maxColorAttachmentBytesPerSample: 64 } });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.AgXToneMapping; renderer.toneMappingExposure = +(Q.get('exp') || 1.0);
+renderer.domElement.id = 'c'; document.body.appendChild(renderer.domElement);
+await renderer.init();
+const backend = renderer.backend.isWebGPUBackend ? 'WebGPU' : 'WebGL2';
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, W / H, 0.03, 600);
+
+msg('预演场景（相机、人物、道具）');
+const SC = await load(THREE);
+const TL = SC.TL, FPS = TL.fps;
+scene.add(SC.root);
+msg('精细场景');
+const SETS = await dressSets({ renderer, scene, SC, msg });
+let WIN = null, PCSS = null;
+if (ON3('L14')) { msg('look 3 配色：' + applyPalette(SETS.MAT, L3CFG.palette) + '，玻璃不投影：' + glassNoCast(scene)); Object.assign(SETS.SUNDIR, L3CFG.sun); }
+if (ON3('L9')) msg('发光体：' + boostEmissive(scene) + ' 个');
+if (ON3('L12')) { PCSS = pcssFilter(); SETS.sun.shadow.filterNode = PCSS.node; }
+const castSw = castSwitch(scene);
+if (LOOK) {
+  if (!OFF('L3')) msg('材质宏观变化：' + upgradeMaterials(scene, { specAA: !OFF('L3aa'), macroR: OFF('L3r') ? 0 : 0.06, macroC: OFF('L3c') ? 0 : 0.06, wear: ON3('L15') ? 1 : 0 }) + ' 个材质');
+  // 面包店阳光试验（默认关）：58° 高的太阳被门口雨棚挡住，放低到 27° 又被街对面的楼挡住 → 面包店橱窗光柱要在搭场景时就设计（交接文件第二十一节 C2）
+  if (Q.get('L5sun') === '1') { const d = new THREE.Vector3(0.8, -0.45, -0.4).normalize(); SETS.SUNDIR.bakery = d.toArray(); }
+  const glass = scene.getObjectByName('shopGlass'); if (glass && !OFF('L2')) WIN = shopWindowReflector(scene, glass, { k: +(Q.get('winK') || 1.5), blur: +(Q.get('winBlur') ?? 0.6) });
+}
+
+// ---------- 后期 ----------
+const pipe = new THREE.RenderPipeline(renderer);
+const scenePass = pass(scene, camera);
+// L1 屏幕空间反射也给非金属：原来 SSR 的权重通道直接用 metalness，非金属（格子地砖、大理石、清漆木地板）权重 0，被 SSR 整个跳过，
+// 亮面地板只剩 PMREM 环境图那层糊反射。改成“反射率”= max(金属度, 清漆 × 0.5, 很光滑的面 × 0.5)：粗糙的墙、没清漆的木梁仍是 0（照样跳过，不多花时间）。
+// 有清漆的面，倒影来自清漆层，SSR 的模糊按清漆粗糙度算（第一版按底漆粗糙度算，木梁上出现一块硬边倒影，11-30 改）。
+const L1 = LOOK && !OFF('L1');
+// 只给朝上的清漆面（地板、台面）：竖面和曲面（柜门、窗框、灯罩）的反射光线常常跑出屏幕，SSR 找不到东西就硬切，出一块块硬边倒影（11-30 第二版实测）；
+// 竖面的倒影交给环境探针（PMREM）和橱窗的平面反射。
+const reflR = L1 ? mix(roughness, clearcoatRoughness, smoothstep(0.0, 0.05, clearcoat)) : roughness;
+// L13（look 3）：非金属的 SSR 权重改成菲涅耳（正看 4%，掠射升到接近 100%）× 光滑度；look 2 的固定 0.5 正看时强约 5 倍，像贴了一层镜子膜，
+// 而且只认清漆：抛光大理石、石材地面（没清漆）被整个跳过。现在只要够光滑（粗糙度 < 0.5）的朝上表面都有倒影。
+const nvF = clamp(dot(normalView, positionViewDirection), 0, 1), FR = float(0.04).add(float(0.96).mul(pow(float(1).sub(nvF), 5)));
+const reflK = !L1 ? metalness : ON3('L13') ? max(metalness, FR.mul(smoothstep(0.5, 0.12, reflR)).mul(smoothstep(0.75, 0.95, normalWorld.y))).clamp(0, 1)
+  : max(metalness, clearcoat.mul(0.5).mul(smoothstep(0.75, 0.95, normalWorld.y))).clamp(0, 1);
+scenePass.setMRT(mrt({ output, diffuseColor, normal: packNormalToRGB(normalView), metalrough: vec2(reflK, reflR), velocity }));
+// L10/L11（look 3）：先画一遍深度和法线（预渲染）→ GTAO 和屏幕空间接触阴影 → 通过 builtinAOContext / builtinShadowContext 送回主渲染：
+// AO 只压材质的环境光（look 2 是 成品色 × AO，把照进来的阳光也压黑了），接触阴影只乘太阳那一项。
+if (ON3('L10') || ON3('L11')) {
+  const pre = pass(scene, camera); pre.name = 'prePass'; pre.transparent = false;
+  pre.setMRT(mrt({ output: packNormalToRGB(normalView) })); pre.getTexture('output').type = THREE.UnsignedByteType;
+  const preDepth = pre.getTextureNode('depth'), preNrm = sample(u => unpackRGBToNormal(pre.getTextureNode().sample(u)));
+  let ctx = null;
+  if (ON3('L11')) { const sh = sss(preDepth, camera, SETS.sun); sh.maxDistance.value = 0.18; sh.quality.value = 0.5; sh.thickness.value = 0.02;
+    ctx = builtinShadowContext(sh.getTextureNode().sample(screenUV).r, SETS.sun); }
+  if (ON3('L10')) { const a = ao(preDepth, preNrm, camera); a.resolutionScale = 0.5; a.radius.value = 0.6; a.thickness.value = 1;
+    ctx = builtinAOContext(a.getTextureNode().sample(screenUV).r, ctx); }
+  scenePass.contextNode = ctx;
+}
+const cCol = scenePass.getTextureNode('output'), cDiff = scenePass.getTextureNode('diffuseColor'), cDepth = scenePass.getTextureNode('depth');
+const cNrm = scenePass.getTextureNode('normal'), cMR = scenePass.getTextureNode('metalrough'), cVel = scenePass.getTextureNode('velocity');
+scenePass.getTexture('diffuseColor').type = THREE.UnsignedByteType; scenePass.getTexture('normal').type = THREE.UnsignedByteType; scenePass.getTexture('metalrough').type = THREE.UnsignedByteType;
+const sNrm = sample(u => unpackRGBToNormal(cNrm.sample(u)));
+const gi = ssgi(cCol, cDepth, sNrm, camera);
+gi.sliceCount.value = 2; gi.stepCount.value = 10; gi.radius.value = 3.0; gi.thickness.value = 0.6; gi.aoIntensity.value = 1.0; gi.giIntensity.value = 6.0; gi.useTemporalFiltering = true;
+const GI_K = uniform(1.0), SSR_K = uniform(1.0), BLOOM_K = uniform(1.0);
+const NOGI = Q.get('nogi') === '1';
+const lit = NOGI ? cCol : vec4(add(ON3('L10') ? cCol.rgb : cCol.rgb.mul(gi.getAONode()), cDiff.rgb.mul(gi.getGINode().rgb).mul(GI_K)), cCol.a);   // look 3：AO 已在材质里只压环境光，这里不再乘
+const refl = ssr(cCol, cDepth, sNrm, { metalnessNode: cMR.r, roughnessNode: cMR.g, camera });
+refl.quality.value = 0.6; refl.maxDistance.value = 6; refl.thickness.value = 0.04;
+const withR0 = Q.get('nossr') === '1' ? lit : lit.add(refl.rgb.mul(SSR_K));
+// L5 体积光：太阳经窗户照进屋里的光柱（用太阳的阴影图逐像素步进，屋里被墙挡住的地方没有光），半分辨率 + 双边模糊去噪
+const RAYS_K = uniform(0.0), SUN_COL = uniform(new THREE.Color('#ffd6a0'));
+let withR = withR0;
+if (LOOK && !OFF('L5')) { const gr = godrays(cDepth, camera, SETS.sun); gr.raymarchSteps.value = 40; gr.density.value = 0.5; gr.maxDensity.value = 0.35;
+  const grB = bilateralBlur(gr.getTextureNode ? gr.getTextureNode() : gr); withR = withR0.add(vec3(grB.r).mul(SUN_COL).mul(RAYS_K)); }
+const bl = bloom(withR, 0.12, 0.45, 1.15);
+const comp0 = withR.add(bl.mul(BLOOM_K));
+// 调色（WORKFLOW 色彩第 1、3 条）：暗部往蓝紫推（Ricks 暗部 b* ≈ -10），整体饱和度略提。在 HDR 里做，最后再 AgX。
+const SH_K = uniform(1.0), SAT_K = uniform(1.12), SH_TINT = uniform(new THREE.Color(0.72, 0.8, 1.55));
+const lum = luminance(comp0.rgb);
+const shadowW = float(1).sub(smoothstep(0.0, 0.4, lum)).mul(SH_K);
+const tinted = comp0.rgb.mul(mix(vec3(1), vec3(SH_TINT), shadowW));
+const sat = mix(vec3(luminance(tinted)), tinted, SAT_K);
+const comp = ON3('L8') ? comp0 : vec4(sat, comp0.a);   // look 3 不在 HDR 里推蓝、不整体加饱和（暗部发浑、压抑的原因之一），改到显示空间做轻量分冷暖（见 L6 段）
+const aa = traa(comp, cDepth, cVel, camera);
+// L6 收尾：TRAA 之后轻度锐化（TRAA 会把细节抹软），出图前加 ±0.5 级抖动，8 位 JPEG 里天花和墙的渐变不出色带
+let fin = RAW ? cCol : Q.get('notraa') === '1' ? comp : aa;
+if (LOOK && !OFF('L6') && !RAW) { pipe.outputColorTransform = false; const disp = sharpen(renderOutput(fin), 1.1);   // 0 最锐、2 不锐化；0.6 会把墙上的扫描纹理锐化出摩尔纹
+  let dc = disp.rgb;
+  // L8（look 3）显示空间轻调色：暗部极轻偏冷、亮部极轻偏暖（±2–3%），再加一点 vibrance（只抬低饱和的颜色）。不整体推蓝，不暗角。
+  if (ON3('L8')) { const l = luminance(dc), sw = float(1).sub(smoothstep(0.05, 0.5, l)), hw = smoothstep(0.55, 0.95, l);
+    dc = vibrance(dc.mul(mix(vec3(1), vec3(0.97, 0.99, 1.05), sw)).mul(mix(vec3(1), vec3(1.02, 1.0, 0.975), hw)), VIB);
+    // 12-01 Chris：“颜色不够鲜、对比度不够”。研究（Frontiers 2026 广告喜好：亮度高更喜欢、整体饱和度高反而不喜欢；HICSS 2026：颜色要平衡不堆饱和；
+    // 缩略图研究：要强对比）→ 不整体拉饱和，改成：① 亮度不变的 S 曲线加对比（中间调斜率 CON，以 PIV 为轴（0.36），暗处更沉、亮处更亮）；
+    // ② vibrance 只抬本来不鲜的颜色；③ 中间调饱和度轻抬 SATM（只在中亮度段，高光和暗部不动，避免“过饱和”）。
+    const l2 = luminance(dc), lc = clamp(l2.sub(PIV).mul(CON).add(PIV), 0.0, 1.0), lc2 = mix(lc, smoothstep(0.0, 1.0, lc), 0.25).add(float(0.045).mul(float(1).sub(smoothstep(0.0, 0.22, lc))));   // 最暗处托起约 10 级：对比加在中间调，暗部不压死
+    dc = dc.mul(lc2.div(max(l2, 0.001)));
+    const mw = smoothstep(0.12, 0.35, lc2).mul(float(1).sub(smoothstep(0.7, 0.92, lc2)));
+    dc = mix(vec3(luminance(dc)), dc, float(1).add(SATM.sub(1).mul(mw))); }
+  const dith = interleavedGradientNoise(screenCoordinate).sub(0.5).div(255); fin = vec4(dc.add(dith), 1); }
+pipe.outputNode = fin;
+
+// ---------- 逐帧 ----------
+const M4 = new THREE.Matrix4();
+function setCam(f, custom) {
+  if (custom) { camera.position.set(custom[0], custom[1], custom[2]); camera.up.set(0, 1, 0); camera.lookAt(custom[3], custom[4], custom[5]); camera.fov = custom[6]; }
+  else { const a = TL.cam[f]; M4.set(a[0], a[3], a[6], a[9], a[1], a[4], a[7], a[10], a[2], a[5], a[8], a[11], 0, 0, 0, 1); M4.decompose(camera.position, camera.quaternion, camera.scale); camera.fov = TL.fov[f]; }
+  camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
+}
+let lastF = -99;
+function prep(f, custom) {
+  const fr = Math.max(0, Math.min(TL.nframes - 1, f));
+  SC.apply(fr); setCam(fr, custom); SETS.update(fr, fr / FPS, camera);
+  if (LOOK) { const L = SETLOOK[SETS.cur()]; if (!OFF('L1env')) scene.environmentIntensity = L.env; RAYS_K.value = L.rays; SUN_COL.value.copy(SETS.sun.color); }
+  if (ON3('L14')) { const h = L3CFG.hemi[SETS.cur()]; if (h) { SETS.hemi.color.set(h[0]); SETS.hemi.groundColor.set(h[1]); SETS.hemi.intensity = h[2]; } const k = L3CFG.sunK[SETS.cur()]; if (k) SETS.sun.intensity = k; castSw(L3CFG.noCast[SETS.cur()]); }
+  // 切点或跳帧：历史作废，TRAA/SSGI 从头累积
+  const cut = custom || Math.abs(fr - lastF) !== 1 || TL.shot[fr] !== TL.shot[lastF];
+  lastF = fr; return cut;
+}
+// L7（look 3，12-01）真超采样：three 只在 setAnimationLoop 里推进 nodeFrame（后期节点、阴影、TRAA 抖动“每帧只更新一次”），
+// 我们手动连调 pipe.render() 时帧号不变 → 12 次子渲染其实只渲了 1 次（sub=1/12/48 一样快就是这个原因）。每次子渲染前手动推进一帧（学 LanternTown 的 tick）。
+const NF = renderer._nodes.nodeFrame, TICK = !(Q.get('look') === '1' || Q.get('look') === '2') && !OFF('L7');
+const tick = () => { if (!TICK) return; renderer.info.reset(); NF.update(); renderer.info.frame = NF.frameId; PCSS?.update(SETS.sun, NF.frameId); };
+window.renderFrame = (f, custom) => {
+  const cut = prep(f, custom);
+  const n = cut ? SUB + 4 : SUB;
+  for (let i = 0; i < n; i++) { tick(); pipe.render(); }
+};
+window.timeFrame = async f => { const t0 = performance.now(); window.renderFrame(f); await renderer.backend.device?.queue.onSubmittedWorkDone?.(); return performance.now() - t0; };
+window.shotRange = id => { const k = TL.shots.findIndex(s => s.id === id); const s = TL.shots[k]; return [Math.ceil(s.t0 * FPS), Math.min(TL.nframes - 1, Math.ceil(s.t1 * FPS) - 1)]; };
+window.shotList = () => TL.shots.map((s, k) => [s.id, s.set, ...window.shotRange(s.id)]);
+window.setK = (k, v) => { ({ gi: GI_K, ssr: SSR_K, bloom: BLOOM_K, sh: SH_K, sat: SAT_K })[k].value = v; };
+window.renderCam = (cam, f) => window.renderFrame(f, cam);
+window.SETS = SETS; window.SC = SC; window.TL = TL; window.THREE = THREE; window.renderer = renderer; window.camera = camera; window.scene = scene;
+window.backend = backend;
+const sh = Q.get('shot'), f0 = Q.get('f');
+if (Q.get('cam')) window.renderFrame(+(f0 || 0), Q.get('cam').split(',').map(Number));
+else if (sh) { const [a, b] = window.shotRange(sh); window.renderFrame(f0 != null ? +f0 : Math.round((a + b) / 2)); }
+msg(''); window.ready = true;
+</script>
+</body>
+</html>
