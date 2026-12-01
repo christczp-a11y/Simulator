@@ -7,7 +7,7 @@
 
 | # | 步骤 | 必须用 | 产出 | 关口 |
 |---|---|---|---|---|
-| 1 | 选题、写故事 | 网上核实；空间事实（谁在哪侧、往哪走）至少两个机位或两个来源互证 | `story.md`（故事 + 事实表，每个数字带来源，没公开的标 ILLUSTRATIVE）| **停** |
+| 1 | 选题、写故事 | 网上核实；空间事实（谁在哪侧、往哪走）至少两个机位或两个来源互证 | `story.md`（故事 + 事实表，每个数字带来源，没公开的标 ILLUSTRATIVE）+ `story_beats.json`；按交接文件第二十一节写（揭晓在 80–88%、揭晓后 ≤ 3–4 秒、but/therefore、第一句 ≤ 10 词），`python tools\story_lint.py Out\epNN-名字` FAIL 清零（录完旁白再跑一次）| **停** |
 | 2 | ElevenLabs 做旁白 | ElevenLabs MCP（未连上就先问 Chris）；声音 Johnny Kid Serious（voice_id 8JVbfL6oEdmuxKn5DK2C，eleven_v4；EP05 起用它，EP02–04 的 Daniel 不再用，Chris 11-28 纠正） | `vo\` 旁白音频；稿子念一遍删重复词 | |
 | 3 | Whisper 逐词时间 | Whisper（word timestamps）| `vo\words.json`（每个词的起止时间）；按它排 `shots.csv` 镜头表：每 2–3 秒换画面，5–8 秒一个转折，前 3 秒是钩子；每镜标“人物大小”（身体 + 头占画面：无人 / 小 <5% / 中 5–15% / 大 15–35% / 脸占满）和“光”（窗户光柱、窗格光斑、自发光体），比例照 Ricks：脸占满 ≤ 3%、大 ≤ 20%（Chris 11-29，research
 icks_pink\study.md） | **停**：旁白 + 镜头表给 Chris |
