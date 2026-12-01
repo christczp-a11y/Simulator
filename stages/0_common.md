@@ -3,7 +3,8 @@
 2026-12-01 起每集拆成三个阶段线程。每个线程只读：**本页 + 本阶段开工包 + 本集 `handoff.md`**。
 `Out\next-episode-brief.md`（交接文件）、`WORKFLOW.md`、频道制作指南、`Out\错题本.md` 是 12-01 之前的完整档案，不再整份读；开工包里写着“需要时查第 X 节”的，做到那一步再只查那一节。
 
-频道 Newscopia：新闻还原竖屏 Shorts，1080×1920，24 fps，英文旁白。项目文件夹 `C:\YouTubeNewscopia`（旧名 YouTubeNeuropolis，遇到旧路径就改）。本集文件夹 `Out\epNN-名字\`。技术路线：纯代码 Three.js（WebGPU + TSL），本机 1660 Ti 渲，不用 Blender、不用 Colab。
+**频道名：Newscopia（写死，Chris 12-01）**。品牌、片尾、字幕卡、发布文案、缩略图、文件夹、代码注释里一律写 Newscopia，不写任何旧名；看到旧名的地方顺手改掉。唯一例外是本机已有的旧文件夹路径（如品牌素材 `SHORT\LastSecond-Brand\`），路径照原样引用，但文字里不把它当频道名。
+频道定位：新闻还原竖屏 Shorts，1080×1920，24 fps，英文旁白。项目文件夹 `C:\YouTubeNewscopia`（遇到旧文件夹名的路径就改成这个）。本集文件夹 `Out\epNN-名字\`。技术路线：纯代码 Three.js（WebGPU + TSL），本机 1660 Ti 渲，不用 Blender、不用 Colab。
 
 ## 频道当前风格（定型，和 EP08 一样，每集照用，不许再问 Chris“是不是卡通集”）
 1. **画面**：纯代码 Three.js 精细 3D 场景（最新 three + WebGPU + TSL），场景按新闻发生的真实地点、真实年代搭，密、有生活痕迹（2_scene.md D 节）。
