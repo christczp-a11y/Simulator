@@ -19,9 +19,9 @@
 
 ## B. 角色（第 4 步）
 1. 人物用 Roblox R15 积木人（`threejs\r15\`，README 有全部文件；默认比例、衣服画法见项目记忆“R15 积木角色分支”）；衣服按 Roblox 经典衣服画法（`outfit.js`：配色分级、结构线两头变细、缝线虚线、褶皱一深一浅），头发要雕不要几何体拼（`hair.js`）；不许光身体刷颜色。`chars\` 每个角色正、侧、背三视图。**第 4 步“停”**。
-1b. **脸：用 Roblox 官方经典脸贴图，不自己画（Chris 12-01：“你别自己画了！roblox 都有现成的”）；要搞笑、夸张、抽象，不要克制（Chris 12-01：“现在的就是太克制了 不够搞笑抽象”）**。版本墙 https://claude.ai/artifact/C4szzKv6xDG6w8bcsLqUZJ 。EP08 是手绘脸、硬切、不眨眼，被这条取代（EP08 和 KELISI 士兵的 cast 不写 `rbx`，仍是手绘脸，不受影响）。
-   - 新角色在 `cast.js` 的 face 里写 `rbx: '脸名'`。贴图 `threejs\r15\data\faces\hd\`（132 张，原图 128 px 放大到 1024 px），来源：`tools\wiki_faces.py` 从 Roblox 维基查资源号 → `tools\fetch_faces.py` 从 Roblox 资源库下载 → `tools\prep_faces.py` 放大、找眼睛那一条。加新脸就把维基上的名字加进 `wiki_faces.py` 再跑这三步。
-   - 表情库 `faceanim.js` 的 `FACE_LIB`：28 种情绪，每种第一张是最夸张、最好笑的默认，后面是备选（同一集同一情绪换着用备选）。不用写实眼 Man/Woman Face、彩虹眼几张（画风对不上）。
+1b. **脸：用 Roblox 官方经典脸贴图，不自己画（Chris 12-01：“你别自己画了！roblox 都有现成的”）；要搞笑、夸张、抽象，不要克制（Chris 12-01：“现在的就是太克制了 不够搞笑抽象”）**。版本墙 https://claude.ai/artifact/C4szzKv6xDG6w8bcsLqUZJ 。EP08 是手绘脸、硬切、不眨眼，被这条取代。**主角统一用官方脸，不再用手绘脸（Chris 12-01）**：`cast.js` 里 Newscopia 角色（you、gus、ted、sam、gov、baker、deputyF、deputyM、bgM、bgF）都已写 `rbx`；只有隔壁频道 KELISI 士兵（nra37、ija37）仍是手绘脸。
+   - 新角色在 `cast.js` 的 face 里写 `rbx: '脸名'`。贴图 `threejs\r15\data\faces\hd\`：Roblox 维基 43 个脸分类全部官方脸 636 张，下载成功 623 张（其余是新版动态头、联名，没有贴图），原图 128 px 放大到 1024 px。来源：`tools\wiki_all_faces.py` 爬维基全部脸页面的资源号 → `tools\fetch_faces.py` 从 Roblox 资源库下载 → `tools\prep_faces.py` 放大、找眼睛那一条。全部图鉴（编号 + 名字）在版本墙第 3 版。
+   - 表情库 `faceanim.js` 的 `FACE_LIB`：32 种情绪、194 张脸，每种第一张是最夸张、最好笑的默认，后面是备选（同一集同一情绪换着用备选）。动漫大眼、写实眼（Man/Woman Face）、带妆、彩虹眼那一族只在图鉴里，不进库（和豆头画风对不上）。下表没列的 4 种：crazy 疯了（roblox_madness_face）、love 心动（love）、starstruck 两眼放光（starry_eyed）、cool 耍酷（chill_mccool），对应旁白词 crazy/panic、love/crush、amazed/wow、cool。
    - **旁白情绪 → 表情 → 默认脸**（`MOOD_TO_FACE` 把 story_beats 的 emotion 和镜头表的情绪词映到表情名）：
 
      | 旁白情绪词 | 表情 | 默认脸（备选） |
@@ -58,7 +58,7 @@
    - 节奏：表情跟着旁白的意思变（Ricks 约每 0.3–0.8 秒一次：眯眼 → 咧嘴 → 得意）；引号里的台词 = 说话人嘴动 + 手势，听的人给反应脸；每个景至少一个会反应的人物。
    - 切换：镜头里不许 `char.set` 到点硬切。每个角色 `faceTimeline([[秒, 表情名]...], { seed })`，每帧 `char.faceOverride(tl(t))`。普通表情在眨眼合上那一帧整张换，再轻弹 0.16 秒，不做半透明叠化（叠化发灰有重影，12-01 试过）。惊讶、震惊、害怕当场换，0.8 秒内眼睛不眨不动。平时 2.4–4.8 秒自动眨眼，眼珠每 0.9–2.4 秒小动。按全片时间 t 算、种子固定，跳帧渲染安全。
    - 对旁白：`cuesFromWords(words, [{ who, word, face }])`，表情在关键词开始前 0.1 秒换上，词一出来脸已经到位。
-   - 贴图位置 `rbxScale` 0.82、`rbxY` 0.04（正面、3/4 看过）；胡子叠在官方脸上自动上移缩小（`rbxMoY` 可调）；腮红要写 `rbxBlush` 才画。调节台“表情 → 官方脸”下拉可逐张试。
+   - 贴图位置 `rbxScale` 0.78、`rbxY` 0.08（12-01 Chris 要求调眼睛位置后：眼睛在头发下那块脸的中间；侧分头角色在 cast 里写 `rbxY: 0.11`；正面、3/4 看过）；胡子叠在官方脸上自动上移缩小（`rbxMoY` 可调）；腮红要写 `rbxBlush` 才画。调节台“表情 → 官方脸”下拉可逐张试。
    - 检查：`node tools\rbxfaces.mjs <目录> <角色> lib`（每种情绪一张特写，加参数 `34` 看 3/4）、`node tools\facevid.mjs <目录> <角色>`（切换前后对比视频）；交 Chris 前看手机中景实际大小（头约 110 像素宽）还认得出。
 1c. R15 体检：`threejs\r15\tools\clipcheck.mjs` 全部比例穿入 ≤ 1 mm；手、鞋只伸进袖口和裤脚 2 cm；肘、膝用弯曲区。积木造型属于 Roblox，可能被认领（已告诉过 Chris）。
 2. （只在用 EP07 那套 `charsys` 写实人物时适用）手做连指手掌（不分手指），手要包住拿着的东西，穿入 ≤ 2 mm；外层衣服下摆盖过腿根、走路不穿出；胯部不鼓、网格干净（无乱面、尖角、洞）。做法和检查脚本（`fullcheck.sh`、`feetzoom.sh`、`holecheck.mjs`、`__st()`、`__hip()`）见 WORKFLOW 第 5 步自检第 7 条。
