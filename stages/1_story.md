@@ -51,7 +51,7 @@
 ## C. 旁白（第 2 步）
 1. 开工先核对 ElevenLabs 连接器（claude.ai）里旁白工具在不在；没连上先问 Chris，不自己下结论。
 2. 声音 Johnny Kid Serious，voice_id `8JVbfL6oEdmuxKn5DK2C`，`eleven_v4`（EP02–04 的 Daniel 不再用，EP07 用错被纠正）。
-3. 一条只录一次，录前先报花费。缩写（AI、NIST）在提示词里写音标（“An /ˌeɪˈaɪ/”），录完用 Whisper 查缩写有没有被拆开、中间有没有 > 50 ms 静音（EP08 “An A, I”）。
+3. 一条只录一次，录前先报花费；ElevenLabs 工具默认一次出 2 条，要设 `generations_count: 1`（EP09 用默认出了 2 条，花了双倍）。缩写（AI、NIST）在提示词里写音标（“An /ˌeɪˈaɪ/”），录完用 Whisper 查缩写有没有被拆开、中间有没有 > 50 ms 静音（EP08 “An A, I”）。
 4. `toon\tools\tighten_voice.py` 只剪静音，不许剪到字。改了台词就重录、重做逐词时间。
 
 ## D. 逐词时间（第 3 步前半）
