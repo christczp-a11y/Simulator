@@ -9,7 +9,7 @@
 |---|---|---|---|---|
 | 1 | 选题、写故事 | 网上核实；空间事实（谁在哪侧、往哪走）至少两个机位或两个来源互证 | `story.md`（故事 + 事实表，每个数字带来源，没公开的标 ILLUSTRATIVE）+ `story_beats.json`；按交接文件第二十一节写（揭晓在 80–88%、揭晓后 ≤ 3–4 秒、but/therefore、第一句 ≤ 10 词），`python tools\story_lint.py Out\epNN-名字` FAIL 清零（录完旁白再跑一次）| **停** |
 | 2 | ElevenLabs 做旁白 | ElevenLabs MCP（未连上就先问 Chris）；声音 Johnny Kid Serious（voice_id 8JVbfL6oEdmuxKn5DK2C，eleven_v4；EP05 起用它，EP02–04 的 Daniel 不再用，Chris 11-28 纠正） | `vo\` 旁白音频；稿子念一遍删重复词 | |
-| 3 | Whisper 逐词时间 | Whisper（word timestamps）| `vo\words.json`（每个词的起止时间）；按它排 `shots.csv` 镜头表：每 2–3 秒换画面，5–8 秒一个转折，前 3 秒是钩子；每镜标“人物大小”（身体 + 头占画面：无人 / 小 <5% / 中 5–15% / 大 15–35% / 脸占满）和“光”（窗户光柱、窗格光斑、自发光体），再写 `previz\shot_design.json`（每镜 idea / subject / 道具状态 / 原因 / 比喻，交接文件第二十四节），`tools\shotlint\statelint.py` FAIL 清零；比例照 Ricks：脸占满 ≤ 3%、大 ≤ 20%（Chris 11-29，research
+| 3 | Whisper 逐词时间 | Whisper（word timestamps）| `vo\words.json`（每个词的起止时间）；按它排 `shots.csv` 镜头表：每 2–3 秒换画面，5–8 秒一个转折，前 3 秒是钩子；每镜标“人物大小”（身体 + 头占画面：无人 / 小 <5% / 中 5–15% / 大 15–35% / 脸占满）和“光”（窗户光柱、窗格光斑、自发光体），再写 `previz\shot_design.json`（每镜 idea / subject / 道具状态 / 原因 / 比喻，交接文件第二十四节），`tools\shotlint\statelint.py` FAIL 清零；镜头表加一列“动的东西”，每镜 ≥ 3 条、≥ 2 条不是人物（12-01 Chris 说 EP08 太静，交接文件第二十四节 E）；人物大小按 13 支 Ricks 重量的比例（第二十四节第 12 条，原来“脸占满 ≤ 3%、大 ≤ 20%”只量了 Pink 一支；Chris 11-29，research
 icks_pink\study.md） | **停**：旁白 + 镜头表给 Chris |
 | 4 | 角色、造型 | 纯代码分节人物（Three.js，可摆姿势、带真服装的形体：衣服、鞋、帽子分件建，不许光身体刷颜色）| `chars\` 每个角色正、侧、背三视图 | **停** |
 | 5 | 导演台预演 | 导演台 `tools\director\`（http://127.0.0.1:8770/director/，直接读纯代码场景），简单体块按真实尺寸 | 每个镜头的物体路线和相机怎么走，时间轴对齐 `words.json`；`previz\shots.json`（相机和物体轨迹，第 6 步纯代码场景直接读）；跑「自动体检」清零；`previz\selfcheck.md` 自检记录 | **停**：自检改到没毛病再给 Chris |
@@ -25,7 +25,7 @@ icks_pink\study.md） | **停**：旁白 + 镜头表给 Chris |
 3. 镜头：主体在画面里、没被挡、不出画；字幕区（y 1180–1400）和 Shorts 界面遮挡区没压到关键内容。
 4. 时间：每个镜头起止对上 `words.json` 里那句话；单个画面不超过 3.5 秒；前 3 秒有动作和危险感。
 5. 逻辑：因果先后对、物理方向对（车往哪飞、影子朝哪）。
-5b. 镜头设计（12-01，交接文件第二十四节）：跑 `node tools\shotlint\shotlint.mjs <导演台目录> <输出> --design previz\shot_design.json`，纵深、平拍、站一排、人物只露一块、主体被挡/出画/太小、字幕带压脸、露白、别的景串进来，逐条清零或写豁免理由；看 `shotlint_sheet.jpg` 总览。
+5b. 镜头设计（12-01，交接文件第二十四节）：跑 `node tools\shotlint\shotlint.mjs <导演台目录> <输出> --design previz\shot_design.json`，纵深、平拍、站一排、人物只露一块、背对镜头、主体被挡/出画/太小、字幕带压脸、顶部空、露白、别的景串进来、太静（每 2 秒在动的东西 < 3），逐条清零或写豁免理由；看 `shotlint_sheet.jpg` 总览。
 自检记录写进 `previz\selfcheck.md`：每条“过 / 改了什么”。
 
 6. 连续镜头（Chris 11-27）：预演里标 continuous 的切点，相机只写一份，后一镜首键自动等于前一镜末键；之后任何相机修改只改预演这一份，不许在场景代码里单改一边。
