@@ -8,6 +8,7 @@
 
 ## A. 渲染（第 7 步）
 1. 只在 Chris 点头过 `render_estimate.md` 之后开渲；闸门会查 `previz\selfcheck.md`、`set_detail_check.md`、`render_estimate.md`。
+1b. 接了舞台的集（12-02 起），闸门还查 `previz\physics.json` 是整片逐帧、比最新代码新、没有没豁免的问题，`viewlog.py` 看片记录过；渲染中途回改场景代码，先重跑 `phys_run.mjs` 和改过镜头的看片再续渲（2_scene.md C2c）。
 2. 本机 `node threejs\epNN\world\render_pure.mjs --shot Sxx --all 1 --out Out\epNN\render\frames`（Edge + 1660 Ti），长任务放后台跑。渲染进行时不跑导演台导出，不在同一块卡上混跑别的重活。
 3. 开渲 15 分钟内用实测速度复算全片，偏差超过 30% 立刻告诉 Chris。
 4. 渲完：核对每镜帧数；跑 `flickcheck.py`（运动补偿闪烁）；每镜首帧、末帧拼总览逐镜看（穿模、看到场景外、露白、切点跳变）；连续 6–12 帧量亮度有没有跳。发现场景问题回第 2 段的代码改，在 handoff“回改记录”写一行。
