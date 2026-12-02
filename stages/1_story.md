@@ -4,6 +4,25 @@
 风格已定型（`0_common.md`“频道当前风格”），不问 Chris 是不是卡通集；`toon\docs\` 只当讲故事参考读，不加载 toon-style。
 需要细节时只查：交接文件第二十一节（故事与留存全文）、`toon\docs\02_SCRIPT_WRITING.md`、`03_HOOK_WRITING.md`、`07_RICKS_DEEP_STUDY.md`、`research\ricks_scripts\`（Ricks 文字稿）。
 
+## 0. 动笔前必读原文（写死，Chris 12-02；不做完这一节不许写一个字）
+EP09、EP10 v1/v2 的剧本都是只看了本开工包的摘要、凭印象写的，没打开 Ricks 原文，写成了新闻罗列式的讲解稿，被 Chris 骂。从此：
+1. **每次写剧本（每集第一版，以及换角度重写）之前**，先跑 `python tools\story_read.py Out\epNN-名字`。它把下面 8 份原文拼成本集 `story_read_bundle.md`，并写 `story_read.json`（每份原文的 hash）。然后用 Read 把合订本**从第 1 行读到最后一行**，分段读也要读完。**摘要不算读过**，本开工包 B 节也只是摘要。
+   - `toon\docs\02_SCRIPT_WRITING.md`：Ricks 写稿公式（全文）
+   - `toon\docs\03_HOOK_WRITING.md`：三段式钩子（全文）
+   - `toon\docs\07_RICKS_DEEP_STUDY.md`：Ricks 19 支逐帧拆解（全文，写稿看第 5 节和 S1、S5–S8）
+   - `research\ricks_scripts\scripts.md`：Ricks 14 支文字稿原文（全文，**每支都读完**，照着它的讲法写：一个人、一个诡计、一个反转，旁人引号里的挖苦，时间标记升级，“You see,” 放在解释前）
+   - `Out\next-episode-brief.md` 第二十一节：故事与留存规则，剧本一轮轮怎么优化来的
+   - `Out\错题本.md` 第五类：台词，Chris 指出过的剧本错
+   - `tools\story_lint.py` 文件头：自检规则
+   - `Out\stages\1_story.md`：本开工包全文
+2. 写稿时对照 `research\ricks_scripts\scripts.md` 里最像的一两支，写成**故事**（一个人在做一件怪事，现在时、演给观众看），不写成新闻时间线或讲解稿。新闻、真名、来历放到 “You see,” 之后。
+3. **交稿附“## 原文对照表”**，写在 `story.md` 里，至少 8 行。每行写：稿子里哪一句或哪一拍、用的是哪条写法、依据是哪份原文哪一节，最好再附 Ricks 原句做对照。02、03、07、ricks_scripts 四份都要引用到。**表里拿不出原文依据的写法，不许交。**
+4. 代码关卡：`story_lint.py` 查以下几条，缺一条就 FAIL，不许交给 Chris：
+   - `story_read.json` 在不在；
+   - 原文改过没有（hash 不对就要重读）；
+   - `vo\script.txt` 是不是读完原文之后写的（比 `story_read.json` 新）；
+   - 原文对照表在不在、够不够 8 行、每行有没有写原文文件、四份 Ricks 原文是不是都引用了。
+
 ## A. 选题和事实（第 1 步）
 1. 频道是“新闻还原”，不只做事故；新闻要新，优先和观众的钱、手机、饭、房子、工作有关的事。
 2. 事实表放 `story.md`：每个数字带来源；没公开的标 ILLUSTRATIVE；写清**哪年、哪国、什么机构**（第 2 段要按“今天那个地方的样子”搭景，错题本一 EP07）。

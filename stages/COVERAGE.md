@@ -65,7 +65,7 @@
 | `research\rhythm\`（四家节奏实测） | 只读到摘要（频道指南“对标节奏实测”） | 2-C5d | 原始数据没打开 |
 | 对标 Tuesdayat3 西班牙列车片拆解 | 只读到摘要（频道指南“对标拆解”、项目记忆“Newscopia 项目”） | 1-B6c | 弱点对比表（人物、材质…）已被后来的规矩覆盖 |
 | @youbuilddifferent3d 对标 | 只读到摘要（交接文件第十二节） | 2-D1 2–3 | — |
-| `research\ricks_scripts\`（Ricks 文字稿） | 没打开 | 1 开头“需要细节时查”指过去 | 结论已在 07 第 5 节和交接文件第二十一节 |
+| `research\ricks_scripts\`（Ricks 文字稿） | 原文全文（12-02 写 EP10 前读完 `scripts.md` 14 支全文） | 1-0（写死为动笔前必读，`tools\story_read.py` 拼进合订本，story_lint 查原文对照表必须引用它）、1-B18 | 12-01 以前没打开过，EP09、EP10 v1/v2 凭摘要写稿被 Chris 骂（错题本第五类），12-02 起每次写稿必读 |
 | `toon\RULEBOOK.md` | 没打开 | — | 卡通风格包规则书，正式集不用（0 风格 7） |
 
 ## 三、Chris 定的硬规矩、线程结论、项目记忆
