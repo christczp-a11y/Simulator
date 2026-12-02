@@ -241,7 +241,7 @@
 ## E. 渲染前体检和估算（交第 ④ 段前）
 1. 场景或相机改过就让导演台重读场景，点「自动体检」（卡进模型、露白、水下、贴脸、标签出画、切点跳变、连续镜头断开）清零或确认故意的；渲染进行时不跑导出。
 1b. 改过场景代码就重跑 `phys_run.mjs`（整片逐帧）和改过镜头的看片（`--strips --only`），闸门按代码修改时间查（12-02）。
-2. 连续 12 帧闪烁检查（`flickcheck.py`，运动补偿；排查先关后期 nogi / nossr / notraa 做排除法）。全片穿模、人物每帧贴地 12-02 起由 E1b 的 `phys_run.mjs` 整片逐帧查，不再另跑 `clipcheck.js`。
+2. 连续 12 帧闪烁检查（`flickcheck.py`，运动补偿；排查先关后期 nogi / nossr / notraa 做排除法）+ 全片穿模检查（`clipcheck.js`，人物每帧贴地），和 E1b 的 `phys_run.mjs` 整片逐帧体检一起跑（12-02 恢复：瘦身时删掉 clipcheck 不是 Chris 的意思）。
 3. `render_estimate.md`：每镜 `render_l4.mjs --bench` 实测秒/帧 × 帧数，按镜头加总（不许拿一两镜推全片）；单帧 > 2 秒的镜头当场改做法；全片 ≤ 1 小时。
 4. 确认 `previz\selfcheck.md`、`set_detail_check.md`、`render_estimate.md` 都在本集文件夹（闸门要）。**第 7 步**：估算 ≤ 1 小时就报给 Chris、写 handoff 第 2 段、直接交第 ④ 段开渲，不等点头；超过 1 小时才停，先按本节改做法再找 Chris（Chris 12-02 同意）。
 
