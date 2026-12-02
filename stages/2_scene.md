@@ -1,9 +1,8 @@
-# 第 2 段开工包：镜头和场景（十步的 3 后半、4、5、6，到渲染估算为止）
+# 第 ②③ 段开工包：② 角色和分镜（十步 3 后半、4、5）、③ 3D 世界（6 和渲染估算）
 
 先读 `0_common.md` 和本集 `handoff.md`（第 1 段交来 story.md、story_beats.json、vo\words.json）。
 本段交出：`shots.csv`、`previz\shot_design.json`、`chars\`、`previz\shots.json`、`previz\selfcheck.md`、`previz\topdown.png`、场景代码 `threejs\epNN\world\`、风格帧、`set_detail_check.md`、`render_estimate.md`，写好 handoff 第 2 段。
-风格已定型（`0_common.md`“频道当前风格”：纯代码 Three.js 精细场景 + Roblox R15 积木人 + Roblox 现成脸，12-02 起脸只用 Gemini `gem_*`）；不问是不是卡通集，不加载 toon-style。
-本段很长：预演过关（第 5 步“停”）后可以换新线程续做 C、D、E，读本包 + handoff。
+风格已定型（`0_common.md`“频道当前风格”：纯代码 Three.js 精细场景 + Roblox R15 积木人 + Gemini 卡通脸 `gem_*`）；不问是不是卡通集，不加载 toon-style。
 需要细节时只查：交接文件第十八节（建模精细度、坑）、第二十二节（光影反射清单）、第二十三节（搭景和光）、第二十四节（镜头设计阈值）、第二十五节（look 4，要点已在 D0）；人物细则 `WORKFLOW.md` 第 5 步自检第 7 条。
 最近一集的可复用件：`Out\ep08-quantum-lock\README.txt` 列了每步的文件；场景代码 `threejs\ep08\world\`、`threejs\ep07\world\`（lib.js 线脚/倒角盒、props.js、walls.js、look.js、labstat.py、clipcheck.js、coplanar.js）；人物 `threejs\r15\`（R15 积木，`face.js` 表情）、`threejs\ep07\chars\`（locomotion.js、charsys.js）。
 
@@ -46,7 +45,7 @@
 2. 每镜标：人物大小（无人 / 小 <5% / 中 5–15% / 大 15–35% / 脸占满）、光（窗光柱和窗格光斑；没窗的屋写灯槽、射灯光池；自发光体）、开口（窗 / 天 / 门 / 无，“无”写理由）、**动的东西**（≥ 3 条，≥ 2 条不是人物，标剧情 / 环境）、**声音**（[物] 看得见的东西 / [乐] 音乐点缀 / [底] 底噪，排到 ≥ 7 个/10 秒，第 3 段照它做音效）。
 3. 人物大小按时长照 Ricks 13 支：无人 12–25%、小 10–20%、中 25–40%、大 25–40%、脸占满 ≤ 5%。“人物大小”只管占画面多大，不是少放人：每个景安排一个会反应的人物（站、坐、转头、抱臂、指，用 `face.js` 表情做戏），抽象镜头也放一个小人物反应（错题本一·五 EP08）。
 4. 人物少走动：道具自己动 + 镜头运动讲故事，人物站着做表情、转头、手上小动作；必须走的段落 ≤ 3 秒（EP07 预演 v1 被否）。
-5. 场景大小跟着台词走：讲“数量、规模、所有人”给全片最大的空间（人 < 2% 画面）；诡计、秘密给最小的画面（字写在道具上）；讲“谁在哪、往哪去”用剖面。一集 4–6 个景，1–2 个主景回来 4–6 次，揭晓那一场换光或换天气；每集至少 2 个机位重复回来、只改一个故事细节。
+5. 场景大小跟着台词走：讲“数量、规模、所有人”给全片最大的空间（人 < 2% 画面）；诡计、秘密给最小的画面（字写在道具上）；讲“谁在哪、往哪去”用剖面。景数不限（Chris 12-02：不限场景数），1–2 个主景回来 4–6 次，揭晓那一场换光或换天气；每集至少 2 个机位重复回来、只改一个故事细节。
 5b. Ricks 19 支实测（`toon\docs\07_RICKS_DEEP_STUDY.md` 第 3、7 节和 S3、S5）：**旁白里每个名词和动词都有画面**（说“钟”就看到钟在走），每一句都配一个故事动作；每镜叠 ≥ 4 层动态（A 故事动作 / B 表情 / C 身体小动作 / D 旁人反应 / E 道具和特效 / F 一直在动的环境 / G 前景视差），其中必有 A 或 D，再加 F 和 G。人头宽中位约画面宽 7%（以中景、全景为主），约 40% 的帧没有脸但一定是“有名字的东西在做事”，约 25% 的帧有 3 个以上人物（群演、旁观者）。画面里放 3–6 块写着事实或笑点的招牌、标签（第 1 段在 story_beats.json 里列了）。Ricks 一集约 8 个景：1–2 个 8–15 m 主景反复回来、几间 3–6 m 小屋、一个 60 m 以上的外景或剖面、几个 1 m 内的道具特写（`research\ricks_motion\REPORT.md` 第三节）。
 6. `previz\shot_design.json`（格式见 `research\shot_design\ep08_v1_design.json`）：每镜 `idea`（静音看懂的一句话 ≤ 20 字，一镜两件事就拆）、`subject`、`objects` 的 `state`（门开关、东西在哪）、状态变了写看得见的 `cause`、前提 `rules`、闪前 `flash_of`、一下子发生的 `event`、比喻 `metaphor: {means, everyday, action}`、每个景的 `set_objects` 正则。会动的东西写起点、终点、路过谁，起点不能在人身上。
 7. `python tools\shotlint\statelint.py previz\shot_design.json --csv shots.csv` FAIL 清零。**第 3 步“停”**：镜头表给 Chris。（12-02 起和第 4 步角色同时做：角色只靠故事里的人物名单，不等镜头表；镜头表 + 角色三视图一次放网页墙，Chris 一起点头，中间不空等。）
@@ -56,42 +55,39 @@
 1. 人物用 Roblox R15 积木人（`threejs\r15\`，README 有全部文件；默认比例、衣服画法见项目记忆“R15 积木角色分支”）；衣服按 Roblox 经典衣服画法（`outfit.js`：配色分级、结构线两头变细、缝线虚线、褶皱一深一浅），头发要雕不要几何体拼（`hair.js`）；不许光身体刷颜色。`chars\` 每个角色正、侧、背三视图。**第 4 步“停”**（12-02 起和第 3 步镜头表合成一次点头，见 A7）。
    做新衣服前先在 `outfit.js`、README 里找有没有做过同类的（Chris 12-01：“之前做过面包师傅，围裙怎么做有例子”）：围裙、长下摆这类挂在腰下的布，照面包师用 `cloth.js` 真布料（套装写 `cloth: 'apron'`、`clothOpts` 配色，上身只画护胸和带子），不许画平在腿上；做完跑 `CAST=角色 node tools\clothcheck.mjs`（全部动作 0）。
 1c-动物. **动物的脸（Chris 12-02：浣熊怎么可能有眉毛）**：动物不用整张人脸。`threejs\r15\tools\prep_raccoon_faces.py` 把每张 Gemini 脸拆成“只有眼睛（去掉眉毛、怒气符号）”和“只有嘴”两张图（`threejs\r15\data\faces\raccoon\`），眼睛对到白眼窗正中、嘴贴口鼻；新动物照这个做，35 种情绪逐张看过再用。
-（**12-02 Chris 定：只用 Gemini 新脸 `gem_*`，Roblox 官方脸不再用。下面 1b 里 Roblox 官方脸的贴图、默认脸表、`rbx` 写法只留档；表情要搞笑夸张、跟着旁白变、切换、对旁白、说话嘴型这些规矩照旧有效。**）
-1b. **脸：用 Roblox 官方经典脸贴图，不自己画（Chris 12-01：“你别自己画了！roblox 都有现成的”）；要搞笑、夸张、抽象，不要克制（Chris 12-01：“现在的就是太克制了 不够搞笑抽象”）**。版本墙 https://claude.ai/artifact/C4szzKv6xDG6w8bcsLqUZJ 。EP08 是手绘脸、硬切、不眨眼，被这条取代。**主角统一用官方脸，不再用手绘脸（Chris 12-01）**：`cast.js` 里 Newscopia 角色（you、gus、ted、sam、gov、baker、deputyF、deputyM、bgM、bgF）都已写 `rbx`；只有隔壁频道 KELISI 士兵（nra37、ija37）仍是手绘脸。
-   - 新角色在 `cast.js` 的 face 里写 `rbx: '脸名'`。贴图 `threejs\r15\data\faces\hd\`：Roblox 维基 43 个脸分类全部官方脸 636 张，下载成功 623 张（其余是新版动态头、联名，没有贴图），原图 128 px 放大到 1024 px。来源：`tools\wiki_all_faces.py` 爬维基全部脸页面的资源号 → `tools\fetch_faces.py` 从 Roblox 资源库下载 → `tools\prep_faces.py` 放大、找眼睛那一条。全部图鉴（编号 + 名字）在版本墙第 3 版。
-   - 表情库 `faceanim.js` 的 `FACE_LIB`：36 种情绪、216 张脸（12-01 Chris 在选脸页 https://claude.ai/artifact/V3KDfEdXCxP4MGVbe2vZxJ 挑了 50 张，Claude 逐张分到对的情绪、放在最前当默认；新加 卖萌 cute、装无辜 innocent、调皮 silly、憧憬 dreamy。**以选脸页数据为准**，改完用 `tools\sync_picks.py` 同步进 `FACE_LIB`；下表的默认脸可能已被选脸页换掉），每种第一张是最夸张、最好笑的默认，后面是备选（同一集同一情绪换着用备选）。动漫大眼、写实眼（Man/Woman Face）、带妆、彩虹眼那一族只在图鉴里，不进库（和豆头画风对不上）。下表没列的 4 种：crazy 疯了（roblox_madness_face）、love 心动（love）、starstruck 两眼放光（starry_eyed）、cool 耍酷（chill_mccool），对应旁白词 crazy/panic、love/crush、amazed/wow、cool。
-   - **旁白情绪 → 表情 → 默认脸**（`MOOD_TO_FACE` 把 story_beats 的 emotion 和镜头表的情绪词映到表情名）：
+1b. **脸：只用 Gemini 卡通脸 `gem_*`，不自己画、不用 Roblox 官方脸（Chris 12-02 在选脸页重选）；要搞笑、夸张、抽象，不要克制（Chris 12-01：“现在的就是太克制了 不够搞笑抽象”）**。选脸页 https://claude.ai/artifact/V3KDfEdXCxP4MGVbe2vZxJ （以选脸页数据为准，改完用 `tools\sync_picks.py` 同步进 `faceanim.js` 的 `FACE_LIB`）。只有隔壁频道 KELISI 士兵（nra37、ija37）仍是手绘脸。
+   - **旁白情绪 → 表情**（`MOOD_TO_FACE` 把 story_beats 的 emotion 和镜头表的情绪词映到表情名；每种情绪用哪张 Gemini 脸看选脸页）：
 
-     | 旁白情绪词 | 表情 | 默认脸（备选） |
-     |---|---|---|
-     | calm | neutral 平静 | stare（alright） |
-     | explain | attentive 认真听 | o_o（stay_positive） |
-     | — | smile 微笑 | freckles（check_it、alright） |
-     | joy | grin 开心 | awesome_face（crazy_happy、joyful_smile） |
-     | humor、joke | laugh 大笑 | so_funny（super_super_happy_face、laughing_fun、hilarious） |
-     | win、pride | smug 得意 | heeeeeey（smug、check_it） |
-     | scheme | scheming 坏笑 | evil_skeptic（prankster、troublemaker、sinister） |
-     | relief | relieved 松口气 | ^ ^ 脸 face_15366173（alright） |
-     | surprise | surprised 惊讶（好事） | zomg（nowai、unbelievable） |
-     | shock | shocked 震惊（坏事） | whaaaaaa（absolutely_shocked、disbelief_face、shocked） |
-     | fear、danger | scared 害怕 | super_crazy_face（aghast、frightful） |
-     | tension、worry | worried 担心 | sweat_it_out（hold_it_in、nervous） |
-     | sad、loss | sad 难过 | crybaby（big_sad_eyes、woebegone、sad_face） |
-     | anger、outrage | angry 生气 | beast_mode（grr、i_am_not_amused） |
-     | frustration | annoyed 不耐烦 | err（face_30395097、disapproving_unibrow） |
-     | doubt | skeptical 怀疑 | blerg（skeptic、stink_eye） |
-     | confusion | confused 困惑、发懵 | derp_face（goofball、huh、o_o） |
-     | mystery、curiosity | thinking 琢磨 | hmmm（i_didn_t_eat_that_cookie、thinking） |
-     | resolve | determined 下决心 | it_s_go_time（troublemaker） |
-     | boredom | bored 无聊 | dizzy_face（bored_face、tired_face） |
-     | tired | sleepy 犯困 | yaaawwn（tired_face、yawn） |
-     | knockout、chaos | dazed 晕了 | seeing_stars（x_x） |
-     | awkward | awkward 尴尬 | toothy_grin（chippy_mctooth、awkward_grin、embarrassed） |
-     | pain | wince 吃痛 | redonkulous（not_again、squiggle_mouth） |
-     | disgust | disgust 嫌弃 | yuck（sniffles） |
-     | greed、money | greedy 馋 | yum（drool、drooling_noob） |
-     | mistake、fail | facepalm 捂脸 | facepalm |
-     | secret | quiet 保密 | zip_it（silence） |
+     | 旁白情绪词 | 表情 |
+     |---|---|
+     | calm | neutral 平静 |
+     | explain | attentive 认真听 |
+     | — | smile 微笑 |
+     | joy | grin 开心 |
+     | humor、joke | laugh 大笑 |
+     | win、pride | smug 得意 |
+     | scheme | scheming 坏笑 |
+     | relief | relieved 松口气 |
+     | surprise | surprised 惊讶（好事） |
+     | shock | shocked 震惊（坏事） |
+     | fear、danger | scared 害怕 |
+     | tension、worry | worried 担心 |
+     | sad、loss | sad 难过 |
+     | anger、outrage | angry 生气 |
+     | frustration | annoyed 不耐烦 |
+     | doubt | skeptical 怀疑 |
+     | confusion | confused 困惑、发懵 |
+     | mystery、curiosity | thinking 琢磨 |
+     | resolve | determined 下决心 |
+     | boredom | bored 无聊 |
+     | tired | sleepy 犯困 |
+     | knockout、chaos | dazed 晕了 |
+     | awkward | awkward 尴尬 |
+     | pain | wince 吃痛 |
+     | disgust | disgust 嫌弃 |
+     | greed、money | greedy 馋 |
+     | mistake、fail | facepalm 捂脸 |
+     | secret | quiet 保密 |
 
    - **12-02 起默认脸换成 Gemini 出的卡通脸（`gem_*`，仿 DripDyl 风格，西式卡通眼：实心小黑点瞳孔、无高光、眼皮只有黑线不填灰）**：Claude 写垫图 + 提示词（`Out\look-upgrade\faces\gemini\`），Chris 在 Gemini 里一张 5×5 绿底出 25 个（至少 2048，点下载存原图），`tools\cut_sheet.py` 切图、抠绿、阴影变半透明灰、去灰眼皮、腮红重新上色。已有 3 批 75 张：基本情绪 25、反应 25、说话嘴型 25（5 种情绪 × 闭 / 小张 / 大张 / 圆 / 露牙，同一行眼睛统一用第 1 格的）。贴图位置单独缩小（index.json 的 scale 0.68、y 0.11）。代码画的卡通脸（`face_toon.js`）被否（“土、没设计感”），不用。
    - **12-02 Chris 在选脸页重新选：只用 Gemini 新脸（50 张），Roblox 官方脸全部不用**。Claude 按 35 种情绪分好（选脸页每格都带“你选的”），没放脸的情绪（认真听、琢磨、耍酷、卖萌、憧憬、捂脸）借相近情绪（`FACE_ALIAS`）。`cast.js` 里 Newscopia 角色的默认脸都换成 `gem_*`。胡子在 Gemini 脸上自动下移到嘴上面。
@@ -99,11 +95,10 @@
    - 节奏：表情跟着旁白的意思变（Ricks 约每 0.3–0.8 秒一次：眯眼 → 咧嘴 → 得意）；引号里的台词 = 说话人嘴动 + 手势，听的人给反应脸；每个景至少一个会反应的人物。
    - 切换：镜头里不许 `char.set` 到点硬切。每个角色 `faceTimeline([[秒, 表情名]...], { seed })`，每帧 `char.faceOverride(tl(t))`。普通表情在眨眼合上那一帧整张换，再轻弹 0.16 秒，不做半透明叠化（叠化发灰有重影，12-01 试过）。惊讶、震惊、害怕当场换，0.8 秒内眼睛不眨不动。平时 2.4–4.8 秒自动眨眼，眼珠每 0.9–2.4 秒小动。按全片时间 t 算、种子固定，跳帧渲染安全。
    - 对旁白：`cuesFromWords(words, [{ who, word, face }])`，表情在关键词开始前 0.1 秒换上，词一出来脸已经到位。
-   - 贴图位置 `rbxScale` 0.78、`rbxY` 0.08（12-01 Chris 要求调眼睛位置后：眼睛在头发下那块脸的中间；侧分头角色在 cast 里写 `rbxY: 0.11`；正面、3/4 看过）；胡子叠在官方脸上自动上移缩小（`rbxMoY` 可调）；腮红要写 `rbxBlush` 才画。调节台“表情 → 官方脸”下拉可逐张试。
    - 检查：`node tools\rbxfaces.mjs <目录> <角色> lib`（每种情绪一张特写，加参数 `34` 看 3/4）、`node tools\facevid.mjs <目录> <角色>`（切换前后对比视频）；交 Chris 前看手机中景实际大小（头约 110 像素宽）还认得出。
 1c. R15 体检：`threejs\r15\tools\clipcheck.mjs` 全部比例穿入 ≤ 1 mm；手、鞋只伸进袖口和裤脚 2 cm；肘、膝用弯曲区。积木造型属于 Roblox，可能被认领（已告诉过 Chris）。
 2. （只在用 EP07 那套 `charsys` 写实人物时适用）手做连指手掌（不分手指），手要包住拿着的东西，穿入 ≤ 2 mm；外层衣服下摆盖过腿根、走路不穿出；胯部不鼓、网格干净（无乱面、尖角、洞）。做法和检查脚本（`fullcheck.sh`、`feetzoom.sh`、`holecheck.mjs`、`__st()`、`__hip()`）见 WORKFLOW 第 5 步自检第 7 条。
-3. 改脸后跑 `threejs\r15\tools\lidsweep.mjs`（眼线以上露出像素 0），表情表放大看眼睛和嘴角（EP08 眼皮穿眼）。（只管手绘脸；官方脸见 B1b。12-02 起正式集不用手绘脸，这条只在隔壁频道手绘脸角色上跑）
+3. 改脸后跑 `threejs\r15\tools\lidsweep.mjs`（眼线以上露出像素 0），表情表放大看眼睛和嘴角（EP08 眼皮穿眼）。（只管手绘脸；Gemini 脸见 B1b。12-02 起正式集不用手绘脸，这条只在隔壁频道手绘脸角色上跑）
 
 ## C. 预演（第 5 步，导演台 http://127.0.0.1:8770/director/）
 1. 简单体块按真实尺寸，每镜物体路线和相机对齐 words.json，导出 `previz\shots.json`；每集出俯视走位图 `previz\topdown.png`（Chris 点名表扬）。
@@ -190,8 +185,7 @@
 ## D. 造 3D 世界（第 6 步）
 **几个景并行搭（Chris 12-02：“几个场景的话开并行子代理干，别干完一个又一个”）**：每个景开一个子代理同时搭（几何、材质、布光、这个景的风格帧），都读本节和本集 `world_plan.md`；共用的东西（look 4 渲染页、舞台、人物、`code_scene.js` 接入）主线程做，子代理不改共用文件；显卡只有一块，渲染和体检排队跑，搭景、写代码、找照片并行。见 0_common 通用 14。
 **D0 look 4 的光和材质（Chris 12-01 定，不再调；对标 SensBlox）**。代码和用法 `threejs\look4\README.md`，完整方案 `research\ref_blender_look\PLAN.md`（按 M0 → M1a → M1b 做），细则交接文件第二十五节，对比图 `Out\look-upgrade\look4\`，版本墙 https://claude.ai/artifact/6AwYExzpuL1tDt7SWp316S 。
-- **12-02 更新**：EP09 已做出 look 4 整片渲染页 `threejs\look4\render_l4.mjs` 并测过速（24 子帧 0.27–0.79 秒/帧，闸门已认），以后每集直接用，不再当第一件事做；速度只按 E3 每镜 `--bench` 一次，不再每配置 5 次取中位（那是 EP09 一次性的基线）。下面“现状”里列的模块和接法照旧作参考。
-- **现状和第一件事**：look 4 只能出静帧（`threejs\look4\lab.html`），整片渲染页还没做。下一集第 6 步开工第一件事：把 look 4 做成整片渲染页（接时间线逐帧、运动模糊），把还没接上的模块接进去：`agx.js`、`tone.js`（出图曲线和灰卡白卡）、`kit.js`（吊灯、筒灯、木格栅、石材板真几何）、`matlib.js`（材质预设）、`tex\texcheck.py`，接法在 `threejs\look4\notes\`。做出来并测过速之前，风格帧和布光按 look 4 规矩做，整片仍用 look 3 的 `render_pure.mjs` 渲。
+- **12-02 更新**：EP09 已做出 look 4 整片渲染页 `threejs\look4\render_l4.mjs` 并测过速（24 子帧 0.27–0.79 秒/帧，闸门已认），以后每集直接用，不再当第一件事做；速度只按 E3 每镜 `--bench` 一次，不再每配置 5 次取中位（那是 EP09 一次性的基线）。look 4 的模块：`agx.js`、`tone.js`（出图曲线和灰卡白卡）、`kit.js`（吊灯、筒灯、木格栅、石材板真几何）、`matlib.js`（材质预设）、`tex\texcheck.py`，接法在 `threejs\look4\notes\`。
 1. **光源要有形状和影子**：每帧 24 个子帧，各自抖动太阳、天光方向、面光源取点、镜头光圈，线性 HDR 取平均（真半影、天空遮挡、面光源软阴影、真景深）。环境图只留镜面反射，不许再用“不认遮挡的环境光 + 半球光”把画面照平。实测小屋 0.3–0.6 秒/帧、金库 0.7–1.5 秒/帧（1660 Ti），在预算内。
 2. **有太阳的外景**：太阳 + 带阴影的天光，太阳:天光约 6:1；树、屋檐让约三分之一的画面落在成形的影子里；色调映射用 Neutral（AgX 压灰）。量：亮度中值 110–125，<40 的像素 ≤ 15%（外景按这个，不按 D3 的 8%），饱和度均值约 44，地面受光:阴影（线性）5–12。
 3. **没窗的室内**：旧灯全部 `visible = false`（强度调 0 的灯仍参与着色）；画内吊装线形灯，人物前上方 2 条做主光（对准主体、锥半角 0.75、约 4500 K），其余灯具只当发光体；洗墙筒灯离墙约 1.3 m 一排、带影子；灯具上出光打亮天花（`lightkit.js` 的 `upGlow`）；找一个更亮更冷的相邻空间当“窗”。一屋子灯一样亮 = 没影子、画面平；主光方向别和人物站位排成一线。
@@ -224,7 +218,7 @@
 
 **D3 色彩和材质（12-01 起色彩不参考 Ricks）**
 1. 每镜亮度中值 ≥ 100（钩子前 3 秒和最后一镜 ≥ 110），< 40 的像素 ≤ 8%，最暗 10% ≥ 55，≥ 2% 像素 > 200；故意暗的镜头写理由。
-2. 一盏暖主光 + 近中性天光；室内天光不带紫、地面反弹光不带棕；不用均匀白色顶灯照全场；后期不整体推蓝、不整体加饱和、不加暗角。整片渲染页目前是 look 3（look 3.1：S 曲线 1.15、中间亮度饱和 1.2、vibrance 0.4；超采样 6 次；`--look 2` / `--noL7 1` 等可单项关做对比）。
+2. 一盏暖主光 + 近中性天光；室内天光不带紫、地面反弹光不带棕；不用均匀白色顶灯照全场；后期不整体推蓝、不整体加饱和、不加暗角。
 3. 每个场景一个主色调，靠材质本色出彩；信号红 #D7261E 只给关键信息。
 4. 材质缎面不是颗粒：大面平滑渐变 + 粗糙度 0.3–0.55，地板、金属有柔和倒影；地面反照率 ≥ 0.35、墙 ≥ 0.45，深色木在画面里 ≤ 15%；人物主色和身后背景亮度差 ≥ 25。
 5. 风格帧量（`labstat.py`：亮度中值、<40 比例、各亮度段饱和度；12-02 起把整个风格帧目录一次传进去出一张表，和 D0-5 的 `zones.py` 一起跑），只给改过的镜头出“上一版 / 这一版”同机位并排图；风格帧要在手机上看一遍。
@@ -244,12 +238,12 @@
 3. 背景板、天空罩按整条相机路线（首、中、尾）检查覆盖，大过最远的景物；相机会到水下的镜头要有水下世界；信息卡自发光、朝镜头、镜头不穿进去。
 4. **第 6 步“停”**：每镜风格帧 + 每景 1 张主道具近景 + 单帧耗时 + 改过的光的前后对比，放网页墙给 Chris。
 
-## E. 渲染前体检和估算（进第 3 段前）
+## E. 渲染前体检和估算（交第 ④ 段前）
 1. 场景或相机改过就让导演台重读场景，点「自动体检」（卡进模型、露白、水下、贴脸、标签出画、切点跳变、连续镜头断开）清零或确认故意的；渲染进行时不跑导出。
 1b. 改过场景代码就重跑 `phys_run.mjs`（整片逐帧）和改过镜头的看片（`--strips --only`），闸门按代码修改时间查（12-02）。
 2. 连续 12 帧闪烁检查（`flickcheck.py`，运动补偿；排查先关后期 nogi / nossr / notraa 做排除法）。全片穿模、人物每帧贴地 12-02 起由 E1b 的 `phys_run.mjs` 整片逐帧查，不再另跑 `clipcheck.js`。
-3. `render_estimate.md`：每镜 `render_pure.mjs --bench` 实测秒/帧 × 帧数，按镜头加总（不许拿一两镜推全片）；单帧 > 2 秒的镜头当场改做法；全片 ≤ 1 小时。
-4. 确认 `previz\selfcheck.md`、`set_detail_check.md`、`render_estimate.md` 都在本集文件夹（闸门要）。**第 7 步**：估算 ≤ 1 小时就报给 Chris、写 handoff 第 2 段、直接交第 3 段开渲，不等点头；超过 1 小时才停，先按本节改做法再找 Chris（Chris 12-02 同意）。
+3. `render_estimate.md`：每镜 `render_l4.mjs --bench` 实测秒/帧 × 帧数，按镜头加总（不许拿一两镜推全片）；单帧 > 2 秒的镜头当场改做法；全片 ≤ 1 小时。
+4. 确认 `previz\selfcheck.md`、`set_detail_check.md`、`render_estimate.md` 都在本集文件夹（闸门要）。**第 7 步**：估算 ≤ 1 小时就报给 Chris、写 handoff 第 2 段、直接交第 ④ 段开渲，不等点头；超过 1 小时才停，先按本节改做法再找 Chris（Chris 12-02 同意）。
 
 ## F. 本段易错（错题本一、一·五、二、三、八、九类摘要；要全文再查错题本对应类）
 - 会动的道具穿人（EP08 巨锁）；眼皮穿眼（EP08）；衣服裂开、鞋空心、胯鼓（EP07）；转身后手伸到背后、走路两姿势跳（EP06）。

@@ -1,11 +1,11 @@
-# 第 3 段开工包：渲染和收尾（十步的 7、8、9、10）
+# 第 ④ 段开工包：渲染和收尾（十步的 7、8、9、10）
 
-先读 `0_common.md` 和本集 `handoff.md`（第 2 段交来场景代码路径、`render_estimate.md`（全片 ≤ 1 小时的可以直接开渲）、镜头表里的“声音”列）。
+先读 `0_common.md` 和本集 `handoff.md`（第 ③ 段交来场景代码路径、`render_estimate.md`（全片 ≤ 1 小时的可以直接开渲）、镜头表里的“声音”列）。
 **并行（12-02）**：第 8 步音效音乐、第 9 步字幕只靠 `vo\words.json` 和镜头表，开渲后马上同时做（渲染在显卡，音效走 MCP，字幕在 Remotion），不等渲完；第 10 步组装时再对着画面微调。
 本段交出：成片、手机版、缩略图、发布文案、README，写好 handoff 第 3 段；整集收尾时在频道制作指南迭代表补一行。
 风格已定型（`0_common.md`“频道当前风格”），字幕按本包 C 节，不走卡通规矩（画面正中 1–3 词）、不加载 toon-style。
 需要细节时只查：交接文件第十九节（发布文案）、第五节（交付物）、第二·六·五节（缩略图）、频道制作指南「美术规范」一节；`.claude\skills\sound-effects` 技能说明。
-最近一集的可复用件（`Out\ep08-quantum-lock\README.txt` 有重做命令）：`sfx\mix_sfx.py`（按时间排音效 + 旁白时自动压低）、`sfx\fetch.py`、`comp\make_subs.py`、`comp\remotion`（Main.tsx 逐词字幕 + 第 0 帧文字钩子；node_modules 是目录联接，文件夹改名后要重建，见项目记忆“文件夹改名后的坑”）、`comp\assemble.sh`（响度、合成、手机版）、`comp\thumbs.py`、`render\flickcheck.py`。
+最近一集的可复用件（`Out\ep09-drunk-raccoon\README.txt`、`Out\ep08-quantum-lock\README.txt` 有重做命令；**EP09 的 `comp\remotion\src\EndCard.tsx` 是片尾卡，不要再用**）：`sfx\mix_sfx.py`（按时间排音效 + 旁白时自动压低）、`sfx\fetch.py`、`comp\make_subs.py`、`comp\remotion`（Main.tsx 逐词字幕 + 第 0 帧文字钩子；node_modules 是目录联接，文件夹改名后要重建，见项目记忆“文件夹改名后的坑”）、`comp\assemble.sh`（响度、合成、手机版）、`comp\thumbs.py`、`render\flickcheck.py`。
 
 ## ④必读原文清单（第 ④ 段 渲染和收尾；Chris 12-02 写死：“各个部门不得再凭印象去搞这些事情”“不能每个线程都全部看，看属于自己部分的”）
 **动手前**跑 `python tools\stage_read.py Out\epNN-名字 4`：它按下表把每份原文的那一段原样拼进 `Out\epNN-名字\stage4_bundle.md`，并在 `stage4_read.json` 记下每一段的 hash。然后用 Read 把合订本从第 1 行读到最后一行（分段读也要读完）。**摘要不算读过**，本包条文也只是摘要。原文以后改过，再跑一次，它只拼改过的那几段，只重读那几段。音效还要照旧先 `Skill(sound-effects)`（闸门查）。
@@ -37,14 +37,14 @@
 - `Out/ep08-quantum-lock/README.txt` 和它列的脚本（`sfx\mix_sfx.py`、`comp\make_subs.py`、`comp\remotion`、`comp\assemble.sh`、`comp\thumbs.py`、`render\flickcheck.py`）：上一集的重做命令。
 - `Out/ep04-黎曼猜想/work/remotion/src/StaticCut.tsx` 的 Sub：字幕不闪的修法（C2）。
 - 频道制作指南 https://claude.ai/artifact/8q1ada16EKEkmmgW33xHBo 的「美术规范」「声音、原声和网上视频」「发布文案和缩略图」三节（网页，不进合订本）。
-- `SHORT\LastSecond-Brand\A-Clock-Hand\`：片尾品牌参考图（C9；文件夹是旧名留下的路径）。
+- `SHORT\LastSecond-Brand\A-Clock-Hand\`：品牌参考图（C9 品牌五色、秒针；文件夹是旧名留下的路径）。
 
 ## A. 渲染（第 7 步）
-1. `render_estimate.md` 全片 ≤ 1 小时就直接开渲，同时把数字报给 Chris；超过 1 小时不开渲，回第 2 段改做法再找 Chris（Chris 12-02 同意，原来要等他点头）；闸门会查 `previz\selfcheck.md`、`set_detail_check.md`、`render_estimate.md`。
+1. `render_estimate.md` 全片 ≤ 1 小时就直接开渲，同时把数字报给 Chris；超过 1 小时不开渲，回第 ③ 段改做法再找 Chris（Chris 12-02 同意，原来要等他点头）；闸门会查 `previz\selfcheck.md`、`set_detail_check.md`、`render_estimate.md`。
 1b. 接了舞台的集（12-02 起），闸门还查 `previz\physics.json` 是整片逐帧、比最新代码新、没有没豁免的问题，`viewlog.py` 看片记录过；渲染中途回改场景代码，先重跑 `phys_run.mjs` 和改过镜头的看片再续渲（2_scene.md C2c）。
-2. 本机 `node threejs\epNN\world\render_pure.mjs --shot Sxx --all 1 --out Out\epNN\render\frames`（Edge + 1660 Ti），长任务放后台跑。渲染进行时不跑导演台导出，不在同一块卡上混跑别的重活。
+2. 本机用 look 4 整片渲染页（2_scene.md D0 12-02：以后每集直接用）：`bash tools/gpu_queue.sh 5400 node threejs/look4/render_l4.mjs --scene epNN --all --autoexp <测光文件> --outdir Out/epNN-名字`（EP09 的实际命令见 `Out\ep09-drunk-raccoon\README.txt`），长任务放后台跑。渲染进行时不跑导演台导出，不在同一块卡上混跑别的重活。
 3. 开渲 15 分钟内用实测速度复算全片，偏差超过 30% 立刻告诉 Chris。
-4. 渲完：核对每镜帧数；跑 `flickcheck.py`（运动补偿闪烁）；每镜首帧、末帧拼总览逐镜看（这一遍就是 E1，交片前不重做）（穿模、看到场景外、露白、切点跳变）；连续 6–12 帧量亮度有没有跳。发现场景问题回第 2 段的代码改，在 handoff“回改记录”写一行。
+4. 渲完：核对每镜帧数；跑 `flickcheck.py`（运动补偿闪烁）；每镜首帧、末帧拼总览逐镜看（这一遍就是 E1，交片前不重做）（穿模、看到场景外、露白、切点跳变）；连续 6–12 帧量亮度有没有跳。发现场景问题回第 ③ 段的代码改，在 handoff“回改记录”写一行。
 
 ## B. 音效和背景音乐（第 8 步）
 0. **先用共用库，不先生成（Chris 12-01）**：全频道的音效和音乐都在 `Out\sfx_library\`（`sfx\`、`music\`，清单 `LIBRARY.md`、`index.json`，★ 是以前用过的那版，⟳ 是能循环的底噪和音乐）。照镜头表“声音”列逐条先在库里按关键词找，能用就用，底噪和背景音乐能循环就循环（背景音乐也先试库里的，不是每集都新做）。库里真没有的才生成，**每种只生成 1 次**（`generations_count: 1`），不许每条出两三版来挑；不合格就低通、EQ、剪起音来修，修不好要重出先问 Chris。新生成的放进本集 `sfx\raw\`，做完跑 `python Out\sfx_library\build_index.py` 收进库。
@@ -68,10 +68,10 @@
 7. 特写里关键字（手机屏、牌子）落在字幕带的那几段，字幕挪到空白处（`make_subs.py` 的 PHONE 段 → top），不挪画面（EP08 余额被压）。
 8. 画面上不加来源小标签。Remotion 卡片不许平扁静态（推拉视差、分层入场、数字滚动、关键数字“炸开”卡在音效上），但抖动克制：一张卡最多一两次，3–5 px，约 6 帧平复，闪白 ≤ 15%。
 9a. 原声（频道指南“声音、原声和网上视频”）：有官方声明、现场视频环境声、无线电录音就优先用，旁白只补空白；网上流出视频主要当信息源，直接放进片子每段 ≤ 3 秒并标来源，放不放由 Chris 定；版权风险低的优先（政府公开音频、航管录音）。
-9. 品牌五色：墨黑 #0E0E0E、纸白 #F4F3F0、刻度灰 #8A8A8A、钢银 #C9CBCD、信号红 #D7261E（单镜最多一处）。波点只用在字幕卡、标注、历史卡、片尾，不压 3D 主体。秒针是唯一的品牌图形符号；片尾固定频道 banner 风格（网点背景 + 黑色机械翻页钟 + 小写粗体 subscribe），品牌参考图 `SHORT\LastSecond-Brand\A-Clock-Hand\`（文件夹是旧名留下的路径；片尾、频道名、文案里一律写 **Newscopia**）。
+9. 品牌五色：墨黑 #0E0E0E、纸白 #F4F3F0、刻度灰 #8A8A8A、钢银 #C9CBCD、信号红 #D7261E（单镜最多一处）。波点只用在字幕卡、标注、历史卡，不压 3D 主体。秒针是唯一的品牌图形符号，品牌参考图 `SHORT\LastSecond-Brand\A-Clock-Hand\`（文件夹是旧名留下的路径；频道名、文案里一律写 **Newscopia**）。**不加片尾卡**（网点背景 + 翻页钟 + subscribe 那张，Chris 12-02：“你帮我删了这个 现在不要了 你怎么又拿出来了？”）。
 
 ## D. 组装和发布包（第 10 步）
-0. 旁白最后一个词说完后 0.05–0.5 秒内切到片尾（Ricks 中位 0.27 秒），中间不留空镜；片尾照 C9 用频道 banner 风格翻页时钟 + Subscribe CTA（Chris 定的硬规矩，冲突时以它为准），片尾卡本身做短（12-01）。
+0. 旁白最后一个词说完后 0.05–0.5 秒内全片结束（Ricks 中位 0.27 秒），中间不留空镜；**不加片尾卡、不加 Subscribe CTA**（Chris 12-02 删掉，EP09 又被加回去挨骂）。
 1. 成片 1080×1920、24 fps，-14 LUFS，峰值 ≤ -1.5 dBFS，ffmpeg 完整解码检查过；手机版 720p < 20 MB。
 2. 缩略图 `thumbnails\`：竖版 1080×1920 两张 + 横版 1280×720 一张，各出 25% 缩小检查图和并排 sheet。顶部白色超粗大写 + 黑描边写一句问句钩子，关键词标红；**永远不画红圈**，靠选帧、裁切、推近、局部对比让重点一眼看到。
 3. 发布文案 `epNN-publish-copy.txt` 只写短版：标题 ≤ 60 字符、问句钩子、搜索词在前；描述 3–4 行约 300 字符（第 1 行 ≤ 125 字符钩子带主关键词；第 2 行谁、什么时候、关键数字；第 3 行 `3D scenes are illustrative. Sources: 媒体名`；第 4 行 `#Shorts` + 2 个主题标签）；Tags 5–8 个；置顶评论问一个会站队的问题（第 1 段 story.md 里写好了）；“要 Chris 确认的事”只列真要他拍板的（标题选哪个、时间词、授权）。
