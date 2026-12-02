@@ -7,6 +7,40 @@
 需要细节时只查：交接文件第十八节（建模精细度、坑）、第二十二节（光影反射清单）、第二十三节（搭景和光）、第二十四节（镜头设计阈值）、第二十五节（look 4，要点已在 D0）；人物细则 `WORKFLOW.md` 第 5 步自检第 7 条。
 最近一集的可复用件：`Out\ep08-quantum-lock\README.txt` 列了每步的文件；场景代码 `threejs\ep08\world\`、`threejs\ep07\world\`（lib.js 线脚/倒角盒、props.js、walls.js、look.js、labstat.py、clipcheck.js、coplanar.js）；人物 `threejs\r15\`（R15 积木，`face.js` 表情）、`threejs\ep07\chars\`（locomotion.js、charsys.js）。
 
+## ②必读原文清单（第 ② 段 角色和分镜；Chris 12-02 写死：“各个部门不得再凭印象去搞这些事情”“不能每个线程都全部看，看属于自己部分的”）
+**动手前**跑 `python tools\stage_read.py Out\epNN-名字 2`：它按下表把每份原文的那一段原样拼进 `Out\epNN-名字\stage2_bundle.md`，并在 `stage2_read.json` 记下每一段的 hash。然后用 Read 把合订本从第 1 行读到最后一行（分段读也要读完）。**摘要不算读过**，本包 A、B、C 条文也只是摘要。原文以后改过，再跑一次，它只拼改过的那几段，只重读那几段。
+**交 Chris 预演之前**，在 `Out\epNN-名字\stage2_basis.md` 写“## 依据对照表”（格式见 `0_common.md`“必读原文和依据对照表”），跑 `python tools\basis_lint.py Out\epNN-名字 2`，过了才交。
+**闸门（EP10 起）**：没读（没有 `stage2_read.json`，或原文改过没重读）不许写 `shots.csv`、`previz\shot_design.json`；对照表没过不许导出预演视频。
+**不在表里的不用读**：交接文件的其他节、错题本的其他类、③④ 的研究都不归本段。表下的“查用”是格式样例、目录和网页，用到再查，不通读、不进合订本。
+
+| # | 文件 | 读哪一段 | 为什么读（落在本包哪条） | 什么时候 | 对照表 |
+|---|---|---|---|---|---|
+| 1 | `Out/stages/2_scene.md` | `开头` → `## ③必读原文清单` | 本段全部规矩：A 镜头表、B 角色、C 预演 | 每集 | 必引 |
+| 2 | `Out/stages/2_scene.md` | `## F.` → `文末` | 本段易错（错题本一、一·五、二、三、八、九摘要） | 每集 | — |
+| 3 | `Out/next-episode-brief.md` | `## 二·六、` → `## 二·六·五、` | 开场钩子 7 条（A1 前 3 秒） | 每集 | — |
+| 4 | `Out/next-episode-brief.md` | `## 二十四、` → `## 二十五、` | 镜头和场景设计全文、阈值（A2–A7、C3–C6） | 每集 | 必引 |
+| 5 | `toon/docs/07_RICKS_DEEP_STUDY.md` | `## 2. Camera` → `## 5. Script` | 一镜到底的运镜、每帧的动态层、开场画面（A5b、C5b） | 每集 | 必引 |
+| 6 | `toon/docs/07_RICKS_DEEP_STUDY.md` | `## 7. Build rules` → `## Appendix` | 每集都要守的搭建规则（A5b） | 每集 | — |
+| 7 | `toon/docs/07_RICKS_DEEP_STUDY.md` | `## S3. Framing` → `## S6.` | 构图和选角、闪和抖、画面里的字（A3、A5b、C5c） | 每集 | — |
+| 8 | `research/ricks_motion/REPORT.md` | `全文` | 最新 6 支的场景大小和动态密度（A5、A5b、C5） | 每集 | 必引 |
+| 9 | `research/camref/CAMERA_STUDY.md` | `全文` | 8 种镜头手法、换场景要有画面里的理由（C5b） | 每集 | 必引 |
+| 10 | `research/ricks_pink/study.md` | `## 一、` → `## 二、` | 人物占画面多大（A3） | 每集 | — |
+| 11 | `research/ricks_pink/study.md` | `## 四、` → `## 五、` | 用到镜头表的规矩（A2、A3） | 每集 | — |
+| 12 | `research/ricks_sfx/REPORT.md` | `全文` | 镜头表“声音”列怎么排（A2，第 ④ 段照它做音效） | 每集 | — |
+| 13 | `WORKFLOW.md` | `## 第 5 步自检` → `## 第 6、7 步之间` | 预演自检原文（C2、B2 写实人物） | 每集 | — |
+| 14 | `Out/错题本.md` | `## 一、` → `## 三、` | 空间比例、镜头运动、看不懂（第一、一·五、二类全文） | 每集 | — |
+| 15 | `Out/错题本.md` | `## 九、` → `文末` | 镜头和场景设计的错（第九类全文） | 每集 | — |
+| 16 | `threejs/common/stage/README.md` | `全文` | 舞台、走位器、碰撞、逐帧体检（A8、C2b、C2c） | 每集 | 必引 |
+| 17 | `threejs/r15/README.md` | `全文` | R15 积木人、衣服、头发、动物（B1、B1c） | 每集 | 必引 |
+| 18 | `tools/director/README.md` | `全文` | 导演台怎么用、导出 shots.json（C1、C3） | 每集 | — |
+
+查用（用到再查，不通读，不进合订本）：
+- `research/shot_design/ep08_v1_design.json`：`shot_design.json` 的格式样例（A6）。
+- `threejs/r15/faceanim.js` 的 `FACE_LIB`、选脸页 https://claude.ai/artifact/V3KDfEdXCxP4MGVbe2vZxJ ：分情绪的脸（B1b）。
+- `Out/model_library/LIBRARY.md`、`Out/model_library/code/README.md`：预演体块要真实尺寸时找现成件。
+- `Out/ep08-quantum-lock/README.txt`：上一集每一步的文件。
+- 频道制作指南 https://claude.ai/artifact/8q1ada16EKEkmmgW33xHBo 的“镜头语言与抖动”“对标节奏实测”两节（C5c、C5d；网页，不进合订本）。
+
 ## A. 镜头表（第 3 步后半，按 `vo\words.json` 排）
 1. `shots.csv`：每 2–3 秒换画面（单画面 ≤ 3.5 秒），每 5–8 秒一个转折，前 3 秒是钩子（第 0 帧有动作和危险感/奇观，镜头推近、有冲击力，不许空镜、慢起、地图或标题卡开场）。
 2. 每镜标：人物大小（无人 / 小 <5% / 中 5–15% / 大 15–35% / 脸占满）、光（窗光柱和窗格光斑；没窗的屋写灯槽、射灯光池；自发光体）、开口（窗 / 天 / 门 / 无，“无”写理由）、**动的东西**（≥ 3 条，≥ 2 条不是人物，标剧情 / 环境）、**声音**（[物] 看得见的东西 / [乐] 音乐点缀 / [底] 底噪，排到 ≥ 7 个/10 秒，第 3 段照它做音效）。
@@ -101,6 +135,44 @@
 5c. 抖动只按物理来（频道指南“镜头语言与抖动”）：撞击由减速度驱动、车上机位跟车体摇、三脚架机位只在列车经过时有地面低频震；同一镜头内抖动类型不切换；字幕和 HUD 永远不跟着抖。
 5d. 对标节奏实测（频道指南，四家各 5 条）：千万级频道几乎不硬切，但画面 82–99% 的时间在动；目标画面在动的时间 ≥ 80%，每帧 5 个以上能认出的真实物件；“三秒一转折”靠镜头内持续发生的变化（构建、堆积、变形、推拉），不靠拼命硬切。
 6. 导演台“露白”体检在 WebGPU 下不跑，由 shotlint 的 void / foreign 补（12-02 起 shotlint 只跑一次；之后露白在 phys_run 连拍和第 6 步首中尾风格帧里看，D5-3）。**第 5 步“停”**：自检改到没毛病，预演视频 + selfcheck 放网页墙给 Chris。
+
+## ③必读原文清单（第 ③ 段 3D 世界；Chris 12-02 写死：“各个部门不得再凭印象去搞这些事情”“不能每个线程都全部看，看属于自己部分的”）
+**动手前**跑 `python tools\stage_read.py Out\epNN-名字 3`（有水的集加 `--when 有水`）：它按下表把每份原文的那一段原样拼进 `Out\epNN-名字\stage3_bundle.md`，并在 `stage3_read.json` 记下每一段的 hash。然后用 Read 把合订本从第 1 行读到最后一行（分段读也要读完）。**摘要不算读过**，本包 D、E 条文也只是摘要。原文以后改过，再跑一次，它只拼改过的那几段，只重读那几段。
+**搭景子代理**：用 `python tools\brief.py <集> <任务>` 拼指令时，合订本会自动附进去（`stage3_bundle.md` 在就附），子代理第一步读完它再动手；不许把规矩转述给子代理。
+**交风格帧 / 开渲之前**，在 `Out\epNN-名字\stage3_basis.md` 写“## 依据对照表”（格式见 `0_common.md`“必读原文和依据对照表”），跑 `python tools\basis_lint.py Out\epNN-名字 3`，过了才交。
+**闸门（EP10 起）**：没读（没有 `stage3_read.json`，或原文改过没重读）不许写 `world_plan.md` 和 `threejs\epNN\world\` 下的场景代码；对照表没过不许整段渲染。
+**不在表里的不用读**：交接文件的其他节、错题本的其他类、①② 的研究（写稿、镜头手法、角色）都不归本段。表下的“查用”是工具说明、目录和题材专用的节，用到再查，不通读、不进合订本。
+
+| # | 文件 | 读哪一段 | 为什么读（落在本包哪条） | 什么时候 | 对照表 |
+|---|---|---|---|---|---|
+| 1 | `Out/stages/2_scene.md` | `## ③必读原文清单` → `文末` | 本段全部规矩：D-施工规范、D 造世界、E 渲染前估算、F 易错 | 每集 | 必引 |
+| 2 | `threejs/common/spec/README.md` | `全文` | 施工规范代码三层：搭的时候报错、载入时兜底、开渲前测光（D-施工规范 1–10） | 每集 | 必引 |
+| 3 | `threejs/common/stage/README.md` | `全文` | 场景代码接舞台、碰撞自动登记、走位器（D-施工规范 7、C2b） | 每集 | — |
+| 4 | `Out/model_library/code/README.md` | `全文` | 代码模型库清单和用法，先查再搓（D1-3b、D-施工规范 1） | 每集 | 必引 |
+| 5 | `Out/next-episode-brief.md` | `## 九、` → `## 十一、` | 光、阴影、材质三关；不许简陋画面（D1-2、D1-4、D3、D4、D5） | 每集 | — |
+| 6 | `Out/next-episode-brief.md` | `## 十八、` → `## 十九、` | 纯代码 Three.js 链路、建模精细度清单 8 条和坑（D1） | 每集 | — |
+| 7 | `Out/next-episode-brief.md` | `## 二十二、` → `## 二十四、` | 光影和反射清单、搭景和光的可量规矩（D2、D3、D4） | 每集 | 必引 |
+| 8 | `Out/next-episode-brief.md` | `## 二十五、` → `文末` | look 4 全文（D0） | 每集 | — |
+| 9 | `WORKFLOW.md` | `## 第 6、7 步之间` → `## 卡通风格` | 第 6 步：3A 画质、色彩材质、光处理、look 4 七条、逻辑和细节检查 | 每集 | — |
+| 10 | `research/visual_study/REPORT.md` | `全文` | EP07 为什么压抑、Ricks 怎么为故事搭场景、风格方向、技术表（D2、D2-7d、D3、D4） | 每集 | 必引 |
+| 11 | `toon/docs/11_SET_DETAIL.md` | `全文` | 场景细节八类逐类过（D2-7b；只用清单，不用 Blender 描边） | 每集 | 必引 |
+| 12 | `research/ricks_pink/study.md` | `## 二、` → `## 五、` | 亮度、发光体和光的做法、用到镜头的规矩（D2-2、D2-3；第五节的暗部蓝紫 12-01 作废，不读） | 每集 | — |
+| 13 | `research/ricks_motion/REPORT.md` | `## 三、` → `## 五、` | 场景多大、细节怎么填（D2-5、D2-6 环境活动包） | 每集 | — |
+| 14 | `research/ref_blender_look/PLAN.md` | `## 0. 一页结论` → `## 1. 评审打分` | look 4 一页结论（D0） | 每集 | — |
+| 15 | `research/ref_blender_look/analysis/stats_targets.md` | `全文` | 渲染调参靶子：整帧、受光面和阴影面（D0-2、D0-5） | 每集 | 必引 |
+| 16 | `threejs/look4/README.md` | `全文` | look 4 怎么用、实测、分区量、踩过的坑（D0） | 每集 | 必引 |
+| 17 | `Out/错题本.md` | `## 一、` → `## 一·五、` | 空间和比例的错（第一类全文） | 每集 | — |
+| 18 | `Out/错题本.md` | `## 三、` → `## 四、` | 光的错（第三类全文） | 每集 | — |
+| 19 | `Out/错题本.md` | `## 八、` → `## 七、` | 渲染出来才暴露的错（第八类全文） | 每集 | — |
+| 20 | `toon/docs/10_HYBRID_WATER.md` | `全文` | 写实水（D2-7c；只取写实水那部分） | 有水的集 | — |
+
+查用（用到再查，不通读，不进合订本）：
+- `threejs/look4/notes/kit_usage.md`、`matlib_notes.md`、`tone_integration.md`、`metrics_report.md`：look 4 模块（灯具几何、材质预设、出图曲线、量法）的接法（D0）。
+- `research/ref_blender_look/PLAN.md` 第 2–12 节：要新做 look 4 模块时按 D0 指引读对应那一节。
+- `Out/model_library/LIBRARY.md`：下载模型目录，放东西前先在这里搜（D1-3b）。
+- 交接文件第一节（太空题材：火箭尾焰、星空）、第二·七节（列车车辆编组）：题材对上了才读那一节。
+- `research/saltline/`：只学方法不抄代码（D4）。
+- `Out/ep08-quantum-lock/README.txt`、`threejs/ep08/world/`、`threejs/ep07/world/`：可复用的场景代码。
 
 ## D-施工规范（12-02 Chris 定：“既然有检查规则就能把它换成施工规范，问题堵在源头”）
 下面每条是**搭的时候就照着做的默认做法**：按规范搭出来的东西天然达标，后面的检查只做最后确认。数字全部照本节原条（括号里是出处），原条文一个字不动。“代码默认值”一栏写的是要做进共用建景代码的参数；标“待做”的，等「3D世界」EP09 第 6 步交付后统一做进共用代码，做好之前照本条手动做到。

@@ -27,8 +27,35 @@
 
 第 2 段最长：预演过关（第 5 步“停”，Chris 点头）后可以换一个新线程续做第 6 步，读同一份 `2_scene.md` + handoff。别再切得更碎。
 
+## 各段必读原文和依据对照表（Chris 12-02 写死：“各个部门不得再凭印象去搞这些事情！谁应该看什么文件你给我安排好！！不能每个线程都全部看，看属于自己部分的！”）
+每段动手前，先把**自己那张清单**上的原文完整读一遍（脚本原样拼成合订本，摘要不算读过）；交东西之前附一张依据对照表，由代码查每一句引文是不是真的在原文里。清单的正本在各开工包开头，这里只是总表；改清单只改开工包里那张表，脚本直接读那张表。
+不在自己清单上的研究和档案不用读：① 不读搭景和光的研究，③ 不读写稿和镜头手法的研究，各管各的。
+
+| 段 | 清单在哪 | 动手前跑 | 读完才许写（EP10 起闸门） | 交之前跑 | 不过就不许 |
+|---|---|---|---|---|---|
+| ① 故事和旁白 | `1_story.md` 第 0 节（故事线程管，格式以它为准） | `python tools\story_read.py Out\epNN-名字` | 由 `story_lint.py` 查：`vo\script.txt` 要比读原文新 | `python tools\story_lint.py Out\epNN-名字`（`story.md` 的“## 原文对照表” ≥ 8 行） | 交 Chris 故事 |
+| ② 角色和分镜 | `2_scene.md` 开头“②必读原文清单”（18 段） | `python tools\stage_read.py Out\epNN-名字 2` | `shots.csv`、`previz\shot_design.json` | `python tools\basis_lint.py Out\epNN-名字 2`（对照表 ≥ 10 行） | 导出预演视频 |
+| ③ 3D 世界 | `2_scene.md` D-施工规范前面“③必读原文清单”（19 段，有水的集 20 段） | `python tools\stage_read.py Out\epNN-名字 3` | `world_plan.md`、`threejs\epNN\world\` | `python tools\basis_lint.py Out\epNN-名字 3`（≥ 12 行） | 整段渲染 |
+| ④ 渲染和收尾 | `3_finish.md` 开头“④必读原文清单”（16 段） | `python tools\stage_read.py Out\epNN-名字 4` | 写 `sfx\`、`comp\`、发布文案 | `python tools\basis_lint.py Out\epNN-名字 4`（≥ 8 行） | 导出成片 |
+
+`stage_read.py` 原文改过以后再跑，只拼改过的那几段，只重读那几段，不整份重读。`stage_read.py Out\epNN-名字 N --check` 只看还缺哪段没读。
+**依据对照表**（②③④ 写在 `Out\epNN-名字\stageN_basis.md`；① 写在 `story.md`，格式归故事线程）：
+
+```
+## 依据对照表
+| 做了什么 | 依据文件 | 哪一节 | 原文原句 |
+|---|---|---|---|
+| S01 第 0 帧推近正在倒的酒瓶，不用地图开场 | `Out/next-episode-brief.md` | 二·六 | 「这里抄原文里的原话」 |
+```
+
+`basis_lint.py` 查这几条，缺一条就 FAIL：
+1. `stageN_read.json` 在；清单上每一段的 hash 和现在的原文对得上（原文改过就重跑 `stage_read.py`）；清单后来新加的段也要读到。
+2. 对照表比最后一次读原文新；本段交的东西（②：`shots.csv`、`previz\shot_design.json`；③：`world_plan.md`；④：`sfx\SOURCES.md`、发布文案）比第一次读原文新：先读后做。
+3. 每行的“依据文件”是本段清单上的文件；“原文原句”至少一句用「」括起来的原话（≥ 6 个字），**逐字出现在清单指定的那一段里**（只忽略空格、加粗和反引号）。只记得大意、拿不出原话的，回去读原文。
+4. 清单“对照表”一栏标“必引”的每份至少引一次；有效行数不少于本段下限（②10、③12、④8）。引清单外的文件（handoff、story.md 这类）可以写，但不算行数。
+
 ## 开工三件事
-1. 读本页、本阶段开工包、本集 `handoff.md`（第 1 段开工时从 `Out\stages\handoff_template.md` 复制一份建好）。
+1. 读本页、本阶段开工包、本集 `handoff.md`（第 1 段开工时从 `Out\stages\handoff_template.md` 复制一份建好）。然后读完本段开工包开头的**必读原文清单**（跑 `story_read.py` / `stage_read.py` 拼合订本，从头读到尾，见上一节“各段必读原文和依据对照表”）；清单外的档案不用读。
 2. 第一条回复写：本集在第几步；本阶段要落实的条目（引开工包编号）；handoff 里上一段留下的未决事项。
 3. 风格按上面“频道当前风格”，不用开工时再确认；toon-style 不加载（除非 Chris 明说做卡通版）。
 4. **自动接力开的线程不停（Chris 12-02 同意）**：上一段 Chris 点过头、由项目助手自动接力开的线程，第一条回复照样列条目和未决事项，然后直接开工，不再停下等方向；只有 Chris 自己开的、或方向变了的线程，列完条目才停下等他。

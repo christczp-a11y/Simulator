@@ -7,6 +7,38 @@
 需要细节时只查：交接文件第十九节（发布文案）、第五节（交付物）、第二·六·五节（缩略图）、频道制作指南「美术规范」一节；`.claude\skills\sound-effects` 技能说明。
 最近一集的可复用件（`Out\ep08-quantum-lock\README.txt` 有重做命令）：`sfx\mix_sfx.py`（按时间排音效 + 旁白时自动压低）、`sfx\fetch.py`、`comp\make_subs.py`、`comp\remotion`（Main.tsx 逐词字幕 + 第 0 帧文字钩子；node_modules 是目录联接，文件夹改名后要重建，见项目记忆“文件夹改名后的坑”）、`comp\assemble.sh`（响度、合成、手机版）、`comp\thumbs.py`、`render\flickcheck.py`。
 
+## ④必读原文清单（第 ④ 段 渲染和收尾；Chris 12-02 写死：“各个部门不得再凭印象去搞这些事情”“不能每个线程都全部看，看属于自己部分的”）
+**动手前**跑 `python tools\stage_read.py Out\epNN-名字 4`：它按下表把每份原文的那一段原样拼进 `Out\epNN-名字\stage4_bundle.md`，并在 `stage4_read.json` 记下每一段的 hash。然后用 Read 把合订本从第 1 行读到最后一行（分段读也要读完）。**摘要不算读过**，本包条文也只是摘要。原文以后改过，再跑一次，它只拼改过的那几段，只重读那几段。音效还要照旧先 `Skill(sound-effects)`（闸门查）。
+**交片之前**，在 `Out\epNN-名字\stage4_basis.md` 写“## 依据对照表”（格式见 `0_common.md`“必读原文和依据对照表”），跑 `python tools\basis_lint.py Out\epNN-名字 4`，过了才交。
+**闸门（EP10 起）**：没读（没有 `stage4_read.json`，或原文改过没重读）不许写 `sfx\`、`comp\` 和发布文案（用 Write / Edit 写的时候拦）；对照表没过不许导出成片（`EPNN_final*.mp4`）。
+**不在表里的不用读**：交接文件的其他节、错题本的其他类、①②③ 的研究都不归本段。表下的“查用”是目录、上一集的脚本和网页，用到再查，不通读、不进合订本。
+
+| # | 文件 | 读哪一段 | 为什么读（落在本包哪条） | 什么时候 | 对照表 |
+|---|---|---|---|---|---|
+| 1 | `Out/stages/3_finish.md` | `开头` → `文末` | 本段全部规矩：A 渲染、B 音效音乐、C 字幕、D 组装发布、E 交片自查、F 易错 | 每集 | 必引 |
+| 2 | `Out/stages/2_scene.md` | `## F.` → `文末` | 交片自查要再过一眼的第 2 段易错（E7） | 每集 | — |
+| 3 | `Out/next-episode-brief.md` | `## 二·六、` → `## 二·七、` | 开场钩子（第 0 帧的声音和文字钩子，B5、C6）、缩略图不画红圈（D2） | 每集 | — |
+| 4 | `Out/next-episode-brief.md` | `## 四、` → `## 六、` | 保留做对的（原声、旁白、响度）、交付物（C9a、D1–D4） | 每集 | — |
+| 5 | `Out/next-episode-brief.md` | `## 十一、` → `## 十二、` | 不平淡、字幕不闪、抖动克制（C1、C2、C8） | 每集 | — |
+| 6 | `Out/next-episode-brief.md` | `## 十四、` → `## 十五、` | 每集必用的技能（B1） | 每集 | — |
+| 7 | `Out/next-episode-brief.md` | `## 十九、` → `## 二十、` | Shorts 发布文案短版（D3） | 每集 | 必引 |
+| 8 | `toon/docs/07_RICKS_DEEP_STUDY.md` | `## 6. Sound` → `## 7. Build rules` | Ricks 的声音（B3、B6、B7） | 每集 | 必引 |
+| 9 | `toon/docs/07_RICKS_DEEP_STUDY.md` | `## S7. Endings` → `## S10.` | 结尾最后 3 秒、旁白怎么念、字幕（B7、C、D0） | 每集 | — |
+| 10 | `research/ricks_sfx/REPORT.md` | `全文` | Ricks 怎么加音效、EP07 弱在哪（B3、B4、B6） | 每集 | 必引 |
+| 11 | `.claude/skills/sound-effects/SKILL.md` | `全文` | 音效技能说明（B1、B2；照旧要 `Skill(sound-effects)` 加载） | 每集 | 必引 |
+| 12 | `threejs/look4/README.md` | `全文` | look 4 渲染页怎么用（A2） | 每集 | — |
+| 13 | `threejs/common/spec/README.md` | `全文` | 开渲前自动测光 `--autoexp`、后台任务超时（A1、A2） | 每集 | — |
+| 14 | `WORKFLOW.md` | `## 闸门` → `文末` | 闸门拦什么（A1、B1） | 每集 | — |
+| 15 | `Out/错题本.md` | `## 四、` → `## 五、` | 字幕和排版的错（第四类全文） | 每集 | 必引 |
+| 16 | `Out/错题本.md` | `## 六、` → `## 九、` | 音效、渲染才暴露、交片前自查（第六、八、七类全文） | 每集 | 必引 |
+
+查用（用到再查，不通读，不进合订本）：
+- `Out/sfx_library/LIBRARY.md`、`index.json`：音效和音乐目录，按镜头表“声音”列的关键词搜（B0）。
+- `Out/ep08-quantum-lock/README.txt` 和它列的脚本（`sfx\mix_sfx.py`、`comp\make_subs.py`、`comp\remotion`、`comp\assemble.sh`、`comp\thumbs.py`、`render\flickcheck.py`）：上一集的重做命令。
+- `Out/ep04-黎曼猜想/work/remotion/src/StaticCut.tsx` 的 Sub：字幕不闪的修法（C2）。
+- 频道制作指南 https://claude.ai/artifact/8q1ada16EKEkmmgW33xHBo 的「美术规范」「声音、原声和网上视频」「发布文案和缩略图」三节（网页，不进合订本）。
+- `SHORT\LastSecond-Brand\A-Clock-Hand\`：片尾品牌参考图（C9；文件夹是旧名留下的路径）。
+
 ## A. 渲染（第 7 步）
 1. `render_estimate.md` 全片 ≤ 1 小时就直接开渲，同时把数字报给 Chris；超过 1 小时不开渲，回第 2 段改做法再找 Chris（Chris 12-02 同意，原来要等他点头）；闸门会查 `previz\selfcheck.md`、`set_detail_check.md`、`render_estimate.md`。
 1b. 接了舞台的集（12-02 起），闸门还查 `previz\physics.json` 是整片逐帧、比最新代码新、没有没豁免的问题，`viewlog.py` 看片记录过；渲染中途回改场景代码，先重跑 `phys_run.mjs` 和改过镜头的看片再续渲（2_scene.md C2c）。

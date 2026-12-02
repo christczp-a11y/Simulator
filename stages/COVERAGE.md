@@ -90,3 +90,32 @@
 | 背景音乐每集加（12-01） | 原文全文 | 0 风格 6、3-B6 |
 | 字幕品牌字 Inter Tight（11-28） | 原文全文 | 0 风格 5、3-C3 |
 | look 4 规矩并入、不再调（12-01，光影材质线程结束时） | 原文全文（WORKFLOW 第 6 步 look 4 七条、交接文件第二十五节） | 2-D0 |
+
+## 四、各段必读原文清单（12-02，Chris：“谁应该看什么文件你给我安排好！不能每个线程都全部看，看属于自己部分的！”）
+清单正本在各开工包开头（① `1_story.md` 第 0 节，故事线程写；② `2_scene.md` 开头；③ `2_scene.md` D-施工规范前；④ `3_finish.md` 开头），总表在 `0_common.md`“各段必读原文和依据对照表”。脚本 `tools\stage_read.py`（②③④）、`tools\story_read.py`（①）直接读包里的表，拼合订本、记每一段的 hash；`tools\basis_lint.py` 查依据对照表的原句是不是逐字在指定那一段里；闸门 EP10 起没读不许写、没过不许交。
+分配依据：本表一到三节的“落在哪”（哪份研究落在哪个包的哪一条，就归读那个包的那一段），小节起止按每份原文的实际标题定。**读的程度**：这次排清单时完整读了 `2_scene.md`、`3_finish.md`、本表、`story_read.py`、`brief.py`、`gate.py`；其余原文这次只看了标题结构，内容的落点用的是本表 12-01 全文读过后记下的结论。
+
+| 来源（小节） | ① | ② | ③ | ④ |
+|---|---|---|---|---|
+| `toon\docs\02`、`03`，`research\ricks_scripts\scripts.md` | 全文 | — | — | — |
+| `toon\docs\07` | 全文 | 第 2、3、4、7 节，S3–S5 | — | 第 6 节，S7–S9 |
+| 交接文件 | 二十一 | 二·六、二十四 | 九、十、十八、二十二、二十三、二十五 | 二·六、二·六·五、四、五、十一、十四、十九 |
+| `Out\错题本.md` | 五 | 一、一·五、二、九 | 一、三、八 | 四、六、八、七 |
+| `WORKFLOW.md` | — | 第 5 步自检 | 第 6、7 步之间到第 6 步逻辑检查 | 闸门 |
+| `research\ricks_motion\REPORT.md` | — | 全文 | 第三、四节 | — |
+| `research\camref\CAMERA_STUDY.md` | — | 全文 | — | — |
+| `research\ricks_pink\study.md` | — | 第一、四节 | 第二、三、四节（第五节暗部蓝紫 12-01 作废，不进清单） | — |
+| `research\ricks_sfx\REPORT.md` | — | 全文（镜头表“声音”列） | — | 全文 |
+| `research\visual_study\REPORT.md` | — | — | 全文 | — |
+| `toon\docs\11_SET_DETAIL.md` | — | — | 全文 | — |
+| `toon\docs\10_HYBRID_WATER.md` | — | — | 有水的集全文 | — |
+| `research\ref_blender_look\PLAN.md` | — | — | 第 0 节（第 2–12 节查用） | — |
+| `research\ref_blender_look\analysis\stats_targets.md` | — | — | 全文 | — |
+| `threejs\look4\README.md` | — | — | 全文 | 全文 |
+| `threejs\common\spec\README.md` | — | — | 全文 | 全文 |
+| `threejs\common\stage\README.md` | — | 全文 | 全文 | — |
+| `threejs\r15\README.md`、`tools\director\README.md` | — | 全文 | — | — |
+| `Out\model_library\code\README.md` | — | 查用 | 全文 | — |
+| `.claude\skills\sound-effects\SKILL.md` | — | — | — | 全文 |
+| 开工包自己 | `1_story.md` 全文 | `2_scene.md` 开头到 C、F | `2_scene.md` ③清单到文末 | `3_finish.md` 全文、`2_scene.md` F |
+| 目录和样例（`LIBRARY.md`、`index.json`、`ep08_v1_design.json`、`look4\notes\`、EP08 README、频道制作指南网页几节） | — | 查用 | 查用 | 查用 |
