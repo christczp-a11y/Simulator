@@ -72,7 +72,7 @@ EP09、EP10 v1/v2 的剧本都是只看了本开工包的摘要、凭印象写�
 2. 声音 Johnny Kid Serious，voice_id `8JVbfL6oEdmuxKn5DK2C`，`eleven_v4`（EP02–04 的 Daniel 不再用，EP07 用错被纠正）。
 3. 一条只录一次，录前先报花费。**不许一次出多条**：ElevenLabs 工具默认一次出 2 条，必须设 `generations_count: 1`；要多出必须先问 Chris（EP09 用默认出了 2 条、花了双倍，Chris 12-01：“以后都不允许这么做”）。缩写（AI、NIST）在提示词里写音标（“An /ˌeɪˈaɪ/”），录完用 Whisper 查缩写有没有被拆开、中间有没有 > 50 ms 静音（EP08 “An A, I”）。
 4. `toon\tools\tighten_voice.py` 只剪静音，不许剪到字。改了台词就重录、重做逐词时间。
-5. **旁白慢就调速，不重录**（Chris 12-01：“旁白如果太慢为什么要重录？调速不可以了吗”）：收紧静音后量语速，按 B19 的目标（门槛 ≥ 3.2，争取 3.5；Ricks 3.67 词/秒）算倍数，用 `ffmpeg -af "rubberband=tempo=倍数:pitchq=quality:transients=crisp:formant=preserved"` 整体加速（保留音高和音色，比 atempo 干净），再跑 Whisper 和 story_lint。片长多出几秒无所谓，语速要到。EP09：68.8 秒、2.81 词/秒；我出了 1.15 倍（atempo，3.21 词/秒）、1.25 倍、1.31 倍（rubberband）三版，Chris 听后选 1.15 倍。
+5. **旁白慢就调速，不重录**（Chris 12-01：“旁白如果太慢为什么要重录？调速不可以了吗”）：收紧静音后量语速，按 B19 的目标（门槛 ≥ 3.2，争取 3.5；Ricks 3.67 词/秒）算倍数，用 `ffmpeg -af "atempo=倍数"` 整体加速，再跑 Whisper 和 story_lint。片长多出几秒无所谓，语速要到。**整体加速最多 1.15 倍，只用 atempo，不用 rubberband**（12-02 EP10 旁白用 rubberband 加速 1.30 倍，Chris 听出“像两条音轨叠在一起、声音重叠了”；EP09 三版里 Chris 选的也是 1.15 倍 atempo，没选 1.25 / 1.31 倍 rubberband）。1.15 倍还到不了 3.2 词/秒，就回头删稿子里的 “...”、破折号和长停顿（B19），不许加速超过 1.15 倍。EP09：68.8 秒、2.81 词/秒；我出了 1.15 倍（atempo，3.21 词/秒）、1.25 倍、1.31 倍（rubberband）三版，Chris 听后选 1.15 倍。
 
 ## D. 逐词时间（第 3 步前半）
 1. Whisper（faster-whisper，CPU，small.en）：`python toon\tools\timing.py vo\voice.wav vo\script.txt --out vo` → `vo\words.json`。失败就报错，不许估算。
